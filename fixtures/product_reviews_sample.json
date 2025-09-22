@@ -1,0 +1,37 @@
+[
+  {
+    "asin": "B00GARDEN01",
+    "reviews": [
+      "Outils solides et confortables pour une prise en main sans fatigue.",
+      "Le sac fourni permet de tout ranger facilement, cadeau tres apprecie."
+    ]
+  },
+  {
+    "asin": "B00GARDEN02",
+    "reviews": [
+      "Les gants resistent bien a l'humidite et gardent une bonne adherence.",
+      "Tissu respirant ideal pour travailler longtemps sans avoir chaud."
+    ]
+  },
+  {
+    "asin": "B00KITCH001",
+    "reviews": [
+      "Assortiment varie qui a ravi toute la famille lors des degustations.",
+      "Presentation elegante, parfait pour un cadeau premium a offrir."
+    ]
+  },
+  {
+    "asin": "B00FISH001",
+    "reviews": [
+      "Canne tres legere qui tient bien durant une longue session au bord du lac.",
+      "La sacoche incluse simplifie le transport et protege chaque element."
+    ]
+  },
+  {
+    "asin": "B00FISH002",
+    "reviews": [
+      "Large choix de leurres efficaces, mes prises ont nettement augmente.",
+      "Boite organisee pratique pour retrouver rapidement chaque accessoire."
+    ]
+  }
+]

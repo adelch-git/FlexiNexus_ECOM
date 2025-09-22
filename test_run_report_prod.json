@@ -1,0 +1,95 @@
+{
+  "health": {
+    "status": "ok",
+    "app": {
+      "name": "Curateur Cadeaux",
+      "version": "0.2.0",
+      "environment": "local"
+    },
+    "platforms": {
+      "default": "ebay",
+      "amazon": {
+        "configured": false,
+        "host": "webservices.amazon.fr",
+        "region": "eu-west-1",
+        "default": false
+      },
+      "ebay": {
+        "configured": true,
+        "env": "prod",
+        "default": true
+      }
+    },
+    "paapi": {
+      "configured": false,
+      "host": "webservices.amazon.fr",
+      "region": "eu-west-1",
+      "default": false
+    },
+    "llm": {
+      "configured": false,
+      "provider": null
+    },
+    "redis": {
+      "enabled": false
+    }
+  },
+  "preheat": {
+    "status": 200,
+    "body": {
+      "platform": "ebay",
+      "concepts": [
+        "peche",
+        "gastronomie_de_luxe"
+      ],
+      "limit": 20,
+      "dry_run": false,
+      "loaded": {
+        "peche": 0,
+        "gastronomie_de_luxe": 0
+      }
+    }
+  },
+  "suggestions_ebay": {
+    "status": 200,
+    "body": {
+      "query": "cadeau pour mon pere de 75 ans qui aime la peche et le caviar",
+      "mode": "gift",
+      "items": [],
+      "gift_notes": null,
+      "note": "Plus de resultats arrivent, reessayez dans un instant.",
+      "timings_ms": {
+        "llm_ms": 1.21,
+        "ebay_ms": 2814.5
+      }
+    }
+  },
+  "suggestions_watch": {
+    "status": 200,
+    "body": {
+      "query": "idee cadeau montre luxe pour mon mari",
+      "mode": "gift",
+      "items": [],
+      "gift_notes": null,
+      "note": "Plus de resultats arrivent, reessayez dans un instant.",
+      "timings_ms": {
+        "llm_ms": 0.11,
+        "ebay_ms": 2452.97
+      }
+    }
+  },
+  "suggestions_photo": {
+    "status": 200,
+    "body": {
+      "query": "cadeau appareil photo compacte",
+      "mode": "gift",
+      "items": [],
+      "gift_notes": null,
+      "note": "Plus de resultats arrivent, reessayez dans un instant.",
+      "timings_ms": {
+        "llm_ms": 0.14,
+        "ebay_ms": 2410.93
+      }
+    }
+  }
+}

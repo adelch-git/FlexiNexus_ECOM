@@ -1,0 +1,21 @@
+concept_mapping:
+  peche:
+    generated_categories: ["SportsAndOutdoors>Fishing"]
+    include_keywords: ["cadeau peche", "accessoires peche"]
+    exclude_keywords: ["jouet"]
+  gastronomie_de_luxe:
+    generated_categories: ["Grocery>GourmetFood"]
+    include_keywords: ["coffret gourmet", "produit de luxe"]
+    exclude_keywords: ["low cost"]
+  cuisine_premium:
+    generated_categories: ["Kitchen>PremiumCookware"]
+    include_keywords: ["chef", "materiau premium"]
+    exclude_keywords: []
+  high_tech_simple:
+    generated_categories: ["Electronics>SimpleTech"]
+    include_keywords: ["simple", "facile"]
+    exclude_keywords: ["complexe"]
+  bien_etre:
+    generated_categories: ["Beauty>Wellness"]
+    include_keywords: ["relaxant", "spa"]
+    exclude_keywords: ["usage unique"]

@@ -1,0 +1,108 @@
+{
+  "health": {
+    "status": "ok",
+    "app": {
+      "name": "Curateur Cadeaux",
+      "version": "0.2.0",
+      "environment": "local"
+    },
+    "platforms": {
+      "default": "ebay",
+      "amazon": {
+        "configured": false,
+        "host": "webservices.amazon.fr",
+        "region": "eu-west-1",
+        "default": false
+      },
+      "ebay": {
+        "configured": true,
+        "env": "sandbox",
+        "default": true
+      }
+    },
+    "paapi": {
+      "configured": false,
+      "host": "webservices.amazon.fr",
+      "region": "eu-west-1",
+      "default": false
+    },
+    "llm": {
+      "configured": false,
+      "provider": null
+    },
+    "redis": {
+      "enabled": false
+    }
+  },
+  "preheat": {
+    "platform": "ebay",
+    "concepts": [
+      "peche",
+      "gastronomie_de_luxe"
+    ],
+    "limit": 10,
+    "dry_run": false,
+    "loaded": {
+      "peche": 0,
+      "gastronomie_de_luxe": 0
+    }
+  },
+  "suggestions_ebay_cold": {
+    "status": 200,
+    "body": {
+      "query": "cadeau pour mon pere de 75 ans qui aime la peche et le caviar",
+      "mode": "gift",
+      "items": [],
+      "gift_notes": null,
+      "note": "Plus de resultats arrivent, reessayez dans un instant.",
+      "timings_ms": {
+        "llm_ms": 1.06,
+        "ebay_ms": 2930.04
+      }
+    }
+  },
+  "suggestions_ebay_warm": {
+    "status": 200,
+    "body": {
+      "query": "cadeau pour mon pere de 75 ans qui aime la peche et le caviar",
+      "mode": "gift",
+      "items": [],
+      "gift_notes": null,
+      "note": "Plus de resultats arrivent, reessayez dans un instant.",
+      "timings_ms": {
+        "llm_ms": 1.06,
+        "ebay_ms": 2930.04,
+        "cache": 1.0
+      }
+    }
+  },
+  "suggestions_default": {
+    "status": 200,
+    "body": {
+      "query": "idee cadeau cuisine haut de gamme pour ma mere",
+      "mode": "gift",
+      "items": [],
+      "gift_notes": null,
+      "note": "Plus de resultats arrivent, reessayez dans un instant.",
+      "timings_ms": {
+        "llm_ms": 0.1,
+        "ebay_ms": 2921.97
+      }
+    }
+  },
+  "suggestions_without_secret": {
+    "status": 200,
+    "body": {
+      "query": "cadeau pour mon pere de 75 ans qui aime la peche et le caviar",
+      "mode": "gift",
+      "items": [],
+      "gift_notes": null,
+      "note": "Plus de resultats arrivent, reessayez dans un instant.",
+      "timings_ms": {
+        "llm_ms": 1.06,
+        "ebay_ms": 2930.04,
+        "cache": 1.0
+      }
+    }
+  }
+}

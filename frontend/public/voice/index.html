@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gift Genie – Assistant Vocal</title>
+    <style>
+      :root {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #101828;
+        background: #f5f5f7;
+      }
+      body {
+        margin: 0;
+        padding: 2rem;
+        display: flex;
+        justify-content: center;
+      }
+      main {
+        max-width: 920px;
+        width: 100%;
+        background: #ffffff;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      }
+      h1 {
+        margin-top: 0;
+      }
+      .grid {
+        display: grid;
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+      .card {
+        border: 1px solid #e4e7ec;
+        border-radius: 12px;
+        padding: 1.5rem;
+        background: #fff;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        align-items: flex-end;
+      }
+      label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 0.25rem;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 0.65rem 0.75rem;
+        border-radius: 8px;
+        border: 1px solid #d0d5dd;
+        font-size: 1rem;
+      }
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      button {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      button:disabled {
+        background: #cbd5f5;
+        cursor: not-allowed;
+      }
+      .status {
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+        color: #475467;
+      }
+      .error {
+        color: #d92d20;
+        font-weight: 600;
+      }
+      .success {
+        color: #027a48;
+        font-weight: 500;
+      }
+      .product-title {
+        font-size: 1.05rem;
+        font-weight: 600;
+      }
+      .meta {
+        font-size: 0.9rem;
+        color: #475467;
+      }
+      details {
+        background: #f9fafb;
+        border-radius: 8px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      code {
+        background: #f2f4f7;
+        padding: 0.2rem 0.35rem;
+        border-radius: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Gift Genie – MVP vocal instantané</h1>
+      <p>
+        Cliquez sur <strong>🎤 Parler</strong> pour dicter votre besoin puis laissez le moteur proposer des recommandations via votre API FastAPI.
+      </p>
+
+      <section class="controls card">
+        <div style="flex: 2 1 280px;">
+          <label for="backend">URL backend FastAPI</label>
+          <input id="backend" type="url" value="http://localhost:8000" />
+        </div>
+        <div style="flex: 1 1 140px;">
+          <label for="mode">Mode</label>
+          <select id="mode">
+            <option value="personal">Personnel</option>
+            <option value="gift" selected>Cadeau</option>
+          </select>
+        </div>
+        <div style="flex: 1 1 140px;">
+          <label for="pageSize">Suggestions</label>
+          <input id="pageSize" type="number" min="1" max="10" value="3" />
+        </div>
+        <div style="flex: 1 1 160px;">
+          <button id="speak">🎤 Parler</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <label for="transcript">Texte reconnu</label>
+        <textarea id="transcript" placeholder="Votre requête apparaîtra ici..."></textarea>
+        <div class="status" id="status"></div>
+        <div class="status" id="timings"></div>
+      </section>
+
+      <section id="results" class="grid"></section>
+
+      <p class="status">
+        ⚠️ Si le micro ne fonctionne pas sur mobile iOS, utilisez une API tierce (AssemblyAI, Deepgram) ou passez par Safari Mac.
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        const status = document.getElementById('status');
+        const timings = document.getElementById('timings');
+        const transcriptEl = document.getElementById('transcript');
+        const results = document.getElementById('results');
+        const speakBtn = document.getElementById('speak');
+        const backendInput = document.getElementById('backend');
+        const modeInput = document.getElementById('mode');
+        const pageSizeInput = document.getElementById('pageSize');
+
+        const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!Recognition) {
+          speakBtn.disabled = true;
+          status.innerHTML = '<span class="error">Votre navigateur ne supporte pas Web Speech API.</span>';
+          return;
+        }
+
+        let finalTranscript = '';
+        const recognition = new Recognition();
+        recognition.lang = (navigator.language || 'fr-FR').startsWith('fr') ? 'fr-FR' : navigator.language || 'en-US';
+        recognition.interimResults = true;
+        recognition.maxAlternatives = 1;
+
+        recognition.onstart = function () {
+          finalTranscript = '';
+          status.textContent = '🎙️ Écoute en cours...';
+          speakBtn.disabled = true;
+        };
+
+        recognition.onresult = function (event) {
+          let interim = '';
+          for (let i = event.resultIndex; i < event.results.length; i += 1) {
+            const result = event.results[i];
+            const transcript = result[0] && result[0].transcript ? result[0].transcript : '';
+            if (result.isFinal) {
+              finalTranscript += ` ${transcript}`;
+            } else {
+              interim += transcript;
+            }
+          }
+          const display = `${finalTranscript} ${interim}`.trim();
+          transcriptEl.value = display;
+        };
+
+        recognition.onerror = function (event) {
+          speakBtn.disabled = false;
+          if (event.error === 'not-allowed') {
+            status.innerHTML = '<span class="error">Accès au micro refusé</span>';
+          } else if (event.error !== 'aborted') {
+            status.innerHTML = `<span class="error">Erreur micro: ${event.error}</span>`;
+          }
+        };
+
+        recognition.onend = function () {
+          speakBtn.disabled = false;
+          status.textContent = 'Prêt pour une nouvelle requête.';
+          const text = finalTranscript.trim();
+          if (text) {
+            fetchSuggestions(text);
+          }
+        };
+
+        speakBtn.addEventListener('click', function () {
+          try {
+            recognition.stop();
+          } catch (err) {
+            // ignore
+          }
+          recognition.start();
+        });
+
+        async function fetchSuggestions(text) {
+          status.textContent = 'Analyse en cours...';
+          results.innerHTML = '';
+          timings.textContent = '';
+          const cleanBase = backendInput.value.replace(/\/$/, '');
+          const body = {
+            query: text,
+            mode: modeInput.value,
+            page_size: Number(pageSizeInput.value) || 3,
+          };
+          try {
+            const response = await fetch(`${cleanBase}/api/v1/suggestions`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body),
+            });
+            if (!response.ok) {
+              const detail = await response.text();
+              throw new Error(detail || `HTTP ${response.status}`);
+            }
+            const data = await response.json();
+            renderResults(data);
+          } catch (error) {
+            status.innerHTML = `<span class="error">${error.message}</span>`;
+          }
+        }
+
+        function renderResults(data) {
+          const items = Array.isArray(data.items) ? data.items : [];
+          if (!items.length) {
+            status.innerHTML = '<span class="error">Aucun résultat reçu.</span>';
+            return;
+          }
+          status.innerHTML = '<span class="success">Suggestions disponibles</span>';
+          if (data.timings_ms) {
+            const parts = [];
+            if (data.timings_ms.llm_ms != null) parts.push(`LLM: ${Math.round(data.timings_ms.llm_ms)} ms`);
+            if (data.timings_ms.paapi_ms != null) parts.push(`PA-API: ${Math.round(data.timings_ms.paapi_ms)} ms`);
+            if (data.timings_ms.price_ms != null) parts.push(`Prix: ${Math.round(data.timings_ms.price_ms)} ms`);
+            if (data.timings_ms.total_ms != null) parts.push(`Total: ${Math.round(data.timings_ms.total_ms)} ms`);
+            timings.textContent = parts.join(' · ');
+          }
+          results.innerHTML = '';
+          items.forEach((item) => {
+            const card = document.createElement('article');
+            card.className = 'card';
+            const title = item.product?.title || 'Produit';
+            const url = item.product?.url;
+            const price = item.product?.price;
+            const currency = item.product?.currency || '';
+            const rating = item.product?.rating ?? 'N/A';
+            card.innerHTML = `
+              <div class="product-title">${url ? `<a href="${url}" target="_blank" rel="noreferrer">${title}</a>` : title}</div>
+              <div class="meta">${price != null ? `${price.toFixed ? price.toFixed(2) : price} ${currency}` : 'Prix indisponible'} · Note: ${rating}</div>
+            `;
+            if (item.bullets && item.bullets.length) {
+              const list = document.createElement('ul');
+              list.className = 'meta';
+              item.bullets.forEach((bullet) => {
+                const li = document.createElement('li');
+                li.textContent = bullet;
+                list.appendChild(li);
+              });
+              card.appendChild(list);
+            } else if (item.reason) {
+              const reason = document.createElement('p');
+              reason.className = 'meta';
+              reason.textContent = item.reason;
+              card.appendChild(reason);
+            }
+            if (item.badges && item.badges.length) {
+              const badges = document.createElement('p');
+              badges.className = 'meta';
+              badges.textContent = `Badges: ${item.badges.join(', ')}`;
+              card.appendChild(badges);
+            }
+            results.appendChild(card);
+          });
+          if (data.gift_notes || data.note) {
+            const info = document.createElement('details');
+            info.innerHTML = `
+              <summary>Informations complémentaires</summary>
+              <div>${data.gift_notes ? `<p>${data.gift_notes}</p>` : ''}
+              ${data.note ? `<p>${data.note}</p>` : ''}</div>
+            `;
+            results.appendChild(info);
+          }
+          const affiliate = document.createElement('p');
+          affiliate.className = 'status';
+          affiliate.textContent = 'Nos liens sont affiliés Amazon : nous pouvons recevoir une commission.';
+          results.appendChild(affiliate);
+        }
+      })();
+    </script>
+  </body>
+</html>

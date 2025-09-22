@@ -1,0 +1,16 @@
+version: 0.1
+concepts:
+  peche:
+    include_keywords: ["fishing", "rod", "reel", "lightweight", "ergonomic"]
+    exclude_keywords: ["toy", "child", "costume"]
+  gastronomie_de_luxe:
+    include_keywords: ["caviar", "gift set", "mother of pearl", "gourmet"]
+    exclude_keywords: ["imitation", "fake", "substitute"]
+personas:
+  senior:
+    rules:
+      max_weight_kg: 2.0
+      prefer: ["lightweight", "ergonomic", "simple", "comfortable"]
+occasions:
+  noel:
+    prefer: ["gift", "bundle", "festive"]

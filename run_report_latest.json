@@ -1,0 +1,195 @@
+{
+  "health": {
+    "status": "ok",
+    "app": {
+      "name": "Curateur Cadeaux",
+      "version": "0.2.0",
+      "environment": "local"
+    },
+    "platforms": {
+      "default": "ebay",
+      "amazon": {
+        "configured": false,
+        "host": "webservices.amazon.fr",
+        "region": "eu-west-1",
+        "default": false
+      },
+      "ebay": {
+        "configured": true,
+        "env": "prod",
+        "default": true
+      }
+    },
+    "paapi": {
+      "configured": false,
+      "host": "webservices.amazon.fr",
+      "region": "eu-west-1",
+      "default": false
+    },
+    "llm": {
+      "configured": true,
+      "provider": "openai"
+    },
+    "redis": {
+      "enabled": true,
+      "available": true
+    }
+  },
+  "preheat": {
+    "status": 200,
+    "body": {
+      "platform": "ebay",
+      "concepts": [
+        "peche",
+        "gastronomie_de_luxe"
+      ],
+      "limit": 50,
+      "dry_run": false,
+      "loaded": {
+        "peche": 0,
+        "gastronomie_de_luxe": 0
+      }
+    }
+  },
+  "suggestions_fishing": {
+    "status": 200,
+    "body": {
+      "query": "gift ideas for my dad who loves fishing",
+      "mode": "gift",
+      "items": [
+        {
+          "product": {
+            "asin": "v1|286410140107|0",
+            "title": "Fishing Gifts for Dad Birthday Fishing's Gifts for Men Fishing's Father Blank...",
+            "url": "https://www.ebay.com/itm/286410140107?_skw=gift+ideas+for+my+dad+who+loves+fishing&hash=item42af5fe9cb:g:xpoAAOSwEyxn1PUF&amdata=enc%3AAQAKAAABAPeG5RIuIyokJHJy903%2F5UaQO6t1nHBIq6qEatlsMXyXITJZDxy6Vh0ead1XvrrHEywsEHuwKp1zwODbgagrFk4q6pdydVteCNI%2FFeE7BArRFIWBWiHCa6DeMzp3V6wvrn%2FxemjztBWUj9Do1ugh2lAaAzSTg2hkrBZ9i4hSAjktdYmgNIdYqGLH8iKkhQgoNVWW2vtyT%2B3vn%2BsBHZqbkZYnF%2FZd8TQU48GfciJVS7fX0xRMLwRGnJYti%2FgvkulWkh%2BUFr%2Fo46Pz%2FManUqqozj27TipvnUFfL1CigZpBBdlGCQ4fRvPAJ1ftpn%2FCw0EHO1XBRCMGUAOGbErHft5nNO4%3D",
+            "price": 37.15,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/xpoAAOSwEyxn1PUF/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "Blankets & Throws",
+              "Home & Garden",
+              "Bedding"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "US",
+            "brand": null
+          },
+          "reason": "Idee pour pere fan de fishing.",
+          "score": 1.85,
+          "bullets": [
+            "37.15 USD"
+          ],
+          "badges": []
+        },
+        {
+          "product": {
+            "asin": "v1|284589574442|586193776805",
+            "title": "The Onlything I Love More Than Fishing Is Being A Grandpa Fishing Gift for Dad",
+            "url": "https://www.ebay.com/itm/284589574442?_skw=gift+ideas+for+my+dad+who+loves+fishing&hash=item4242dc492a:g:ZbQAAOSwcrphzxce&amdata=enc%3AAQAKAAABAPeG5RIuIyokJHJy903%2F5UY%2BfwVsid%2Fi2vCEyEKeH4Nsu33V%2FxqrqP3XCsellp7U9NlQckW8vj%2F61RZVJazOHPMqrmfzebBzHQZrsRj0EuUNUpyrpY0HTaKIE5uWWgEf1VyGODKkOwyN5gX58u9jIR8VxsRPAj7UM7hen19nvj6cTxwQOf3nlR2%2BCXrDa6QAxbWD4sD94vEG2O2rM%2F39J3ymeNRWLOaxf2wYZauYwQkrnecLIuqdBanKUIAAzzRMLh1bZ6rfJnuRqhuqeXCOCVxm4sxJB4m5AWzIpN4us8aAR51zwKORE7CKY1zQ3mQ6rAeCoTq3j26suhnxQY%2BjpXw%3D",
+            "price": 20.0,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/ZbQAAOSwcrphzxce/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "T-Shirts",
+              "Men's Clothing",
+              "Clothing, Shoes & Accessories",
+              "Shirts",
+              "Men"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "US",
+            "brand": null
+          },
+          "reason": "Idee pour pere fan de fishing.",
+          "score": 1.85,
+          "bullets": [
+            "20.00 USD"
+          ],
+          "badges": []
+        },
+        {
+          "product": {
+            "asin": "v1|284589640818|586193876719",
+            "title": "If you don't like fishing then you probably won't like me Gift for Dad",
+            "url": "https://www.ebay.com/itm/284589640818?_skw=gift+ideas+for+my+dad+who+loves+fishing&hash=item4242dd4c72:g:9Z0AAOSwXhthzyj7&amdata=enc%3AAQAKAAABAPeG5RIuIyokJHJy903%2F5Ubcnir1ER63vQdHqFuJ4xVaK5oJvhRIos%2FTT7BqTtj0e5jaRXSDkmgNTeQV26rCU8hJvVbzcozCOia1%2FJF%2BRoMwSSnFQhIav0zdCXJV5Tge6JCFCz8XsbDYAzAamg8XAGTsIGWYqd8f7hRhHMK0KVXIn8SMafZQpBTY8LW2EAY2XrsAZWhKEX7TGcOGqc2oOaldL3HsqpFSkNMyqYVaOGCCCX4Rg3xMOi9xrf4pvCHoGIPfL5958j4NNEqArAlaUc%2F5Aci804ymKfvnyYC1sjcRSKPgZWnh%2FuxOqSBlqXOMjTjbPE%2BQQg3HusO0iz4LYq0%3D",
+            "price": 20.0,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/9Z0AAOSwXhthzyj7/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "T-Shirts",
+              "Men's Clothing",
+              "Clothing, Shoes & Accessories",
+              "Shirts",
+              "Men"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "US",
+            "brand": null
+          },
+          "reason": "Idee pour pere fan de fishing.",
+          "score": 1.85,
+          "bullets": [
+            "20.00 USD"
+          ],
+          "badges": []
+        }
+      ],
+      "gift_notes": "Pensez a ajouter un emballage cadeau et un mot personnalise.",
+      "note": null,
+      "timings_ms": {
+        "llm_ms": 2500.58,
+        "ebay_ms": 7254.5,
+        "total_ms": 9799.33
+      }
+    }
+  },
+  "suggestions_luxury_watch": {
+    "status": 200,
+    "body": {
+      "query": "cadeau montre luxe pour mon mari",
+      "mode": "gift",
+      "items": [],
+      "gift_notes": null,
+      "note": "Plus de resultats arrivent, reessayez dans un instant.",
+      "timings_ms": {
+        "llm_ms": 2613.99,
+        "ebay_ms": 3116.32
+      }
+    }
+  },
+  "suggestions_photography": {
+    "status": 200,
+    "body": {
+      "query": "gift for someone who loves photography and travel",
+      "mode": "gift",
+      "items": [],
+      "gift_notes": null,
+      "note": "Plus de resultats arrivent, reessayez dans un instant.",
+      "timings_ms": {
+        "llm_ms": 2471.47,
+        "ebay_ms": 2337.41
+      }
+    }
+  }
+}

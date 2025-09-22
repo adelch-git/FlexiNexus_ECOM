@@ -1,0 +1,17 @@
+generated_at: placeholder
+keywords:
+  SportsAndOutdoors>Fishing:
+    include: ["canne", "leurre", "peche"]
+    exclude: []
+  Grocery>GourmetFood:
+    include: ["coffret", "truffe", "caviar"]
+    exclude: []
+  Kitchen>PremiumCookware:
+    include: ["acier", "chef", "casserole premium"]
+    exclude: []
+  Electronics>SimpleTech:
+    include: ["facile", "simple", "connecte"]
+    exclude: []
+  Beauty>Wellness:
+    include: ["spa", "relaxant", "huile"]
+    exclude: []

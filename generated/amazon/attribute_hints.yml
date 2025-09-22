@@ -1,0 +1,17 @@
+generated_at: placeholder
+attributes:
+  SportsAndOutdoors>Fishing:
+    prefer: ["ergonomique", "waterproof"]
+    avoid: []
+  Grocery>GourmetFood:
+    prefer: ["artisan", "premium"]
+    avoid: []
+  Kitchen>PremiumCookware:
+    prefer: ["acier", "cuivre"]
+    avoid: []
+  Electronics>SimpleTech:
+    prefer: ["facile", "plug and play"]
+    avoid: ["complexe"]
+  Beauty>Wellness:
+    prefer: ["relaxant", "bio"]
+    avoid: []
