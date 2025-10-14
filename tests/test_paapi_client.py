@@ -2,14 +2,14 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BACKEND_DIR = ROOT / "curateur-cadeaux" / "backend"
+BACKEND_DIR = ROOT / "flexinexus"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 import importlib
 
-from app.config import Settings
-from app.services.paapi_client import AmazonPAAPIClient
+from flexinexus.core.config import Settings
+from flexinexus.core.services.paapi_client import AmazonPAAPIClient
 
 
 def test_paapi_get_items_returns_fixture_and_uses_cache():

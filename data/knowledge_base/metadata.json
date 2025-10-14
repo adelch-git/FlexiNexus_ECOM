@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "total_entries": 1,
+  "statistics": {
+    "total_entries": 1,
+    "avg_confidence": 0.891,
+    "avg_success_rate": 1.0,
+    "domains": {
+      "ecommerce": 1
+    },
+    "sources": {
+      "empirical": 1
+    },
+    "pattern_types": {
+      "field_mapping": 1
+    }
+  }
+}

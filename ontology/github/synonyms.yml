@@ -1,0 +1,7 @@
+concepts:
+  repository:
+    include: ["repo", "git repository", "code repository"]
+    exclude: ["archived"]
+  user:
+    include: ["user", "account", "developer"]
+    exclude: ["bot"]

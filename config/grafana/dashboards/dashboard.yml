@@ -1,0 +1,15 @@
+# Grafana Dashboards Configuration
+# Phase 3.3: One-Click Deployment
+
+apiVersion: 1
+
+providers:
+  - name: 'FlexiNexus'
+    orgId: 1
+    folder: 'FlexiNexus Monitoring'
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards

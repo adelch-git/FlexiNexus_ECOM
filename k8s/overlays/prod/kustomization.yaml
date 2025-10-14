@@ -1,0 +1,120 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: flexinexus
+
+namePrefix: prod-
+
+resources:
+- ../../base
+
+patches:
+# Production-specific patches
+- target:
+    kind: Deployment
+    name: flexinexus-backend
+  patch: |-
+    - op: replace
+      path: /spec/replicas
+      value: 5
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value:
+        name: ENABLE_ADMIN
+        value: "true"
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/requests/memory
+      value: "1Gi"
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/limits/memory
+      value: "2Gi"
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/requests/cpu
+      value: "500m"
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/limits/cpu
+      value: "1000m"
+
+- target:
+    kind: ConfigMap
+    name: flexinexus-config
+  patch: |-
+    - op: replace
+      path: /data/ENVIRONMENT
+      value: "prod"
+    - op: add
+      path: /data/ENABLE_ADMIN
+      value: "true"
+    - op: replace
+      path: /data/CORS_ORIGINS
+      value: "https://flexinexus.app,https://app.flexinexus.com"
+    - op: add
+      path: /data/GDPR_MODE
+      value: "true"
+
+- target:
+    kind: Ingress
+    name: flexinexus-ingress
+  patch: |-
+    - op: replace
+      path: /spec/rules/0/host
+      value: api.flexinexus.app
+    - op: add
+      path: /metadata/annotations/nginx.ingress.kubernetes.io~1rate-limit-burst
+      value: "200"
+
+# Production HPA settings
+- target:
+    kind: HorizontalPodAutoscaler
+    name: flexinexus-backend-hpa
+  patch: |-
+    - op: replace
+      path: /spec/minReplicas
+      value: 5
+    - op: replace
+      path: /spec/maxReplicas
+      value: 20
+    - op: replace
+      path: /spec/metrics/0/resource/target/averageUtilization
+      value: 60
+
+# Production storage
+- target:
+    kind: PersistentVolumeClaim
+    name: flexinexus-data-pvc
+  patch: |-
+    - op: replace
+      path: /spec/resources/requests/storage
+      value: "20Gi"
+    - op: add
+      path: /spec/storageClassName
+      value: "fast-ssd"
+
+- target:
+    kind: PersistentVolumeClaim
+    name: redis-pvc
+  patch: |-
+    - op: replace
+      path: /spec/resources/requests/storage
+      value: "5Gi"
+    - op: add
+      path: /spec/storageClassName
+      value: "fast-ssd"
+
+# Redis production settings
+- target:
+    kind: Deployment
+    name: redis
+  patch: |-
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/requests/memory
+      value: "256Mi"
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/limits/memory
+      value: "512Mi"
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/requests/cpu
+      value: "100m"
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/limits/cpu
+      value: "200m"

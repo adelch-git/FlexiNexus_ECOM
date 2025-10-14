@@ -1,0 +1,235 @@
+version: "1.0"
+pack: ecommerce
+concept: Product
+description: "Generic product entity for e-commerce platforms"
+extends: "Core.Asset"
+
+properties:
+  # Core identifiers (REQUIRED)
+  id:
+    type: string
+    required: true
+    description: "Unique product identifier"
+    validation:
+      pattern: "^[a-zA-Z0-9_-]+$"
+      max_length: 255
+
+  # Essential product info (REQUIRED)
+  title:
+    type: string
+    required: true
+    description: "Product name/title"
+    validation:
+      min_length: 3
+      max_length: 500
+
+  # Descriptive fields
+  description:
+    type: string
+    required: false
+    description: "Product description (plain text or HTML)"
+    transforms:
+      - "html_to_text"  # Strip HTML tags if needed
+      - "normalize_whitespace"
+
+  # Pricing (REQUIRED for most platforms)
+  price:
+    type: "MonetaryAmount"
+    required: true
+    description: "Product price"
+    validation:
+      min: 0
+      currency_required: true
+
+  compare_at_price:
+    type: "MonetaryAmount"
+    required: false
+    description: "Original price (for discounts)"
+
+  currency:
+    type: string
+    required: true
+    description: "Currency code (ISO 4217)"
+    validation:
+      pattern: "^[A-Z]{3}$"
+      enum: ["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "CNY", "INR"]
+
+  # Media
+  image:
+    type: "Asset.media"
+    required: false
+    description: "Primary product image URL"
+    validation:
+      url_accessible: true
+      format: ["jpg", "jpeg", "png", "webp", "gif"]
+
+  images:
+    type: array
+    items: "Asset.media"
+    required: false
+    description: "Additional product images"
+
+  # Classification
+  category:
+    type: "Category"
+    required: false
+    description: "Product category/taxonomy"
+
+  product_type:
+    type: string
+    required: false
+    description: "Product type classification"
+
+  tags:
+    type: array
+    items: string
+    required: false
+    description: "Product tags/keywords"
+
+  # Brand/Vendor
+  brand:
+    type: "Brand"
+    required: false
+    description: "Product brand"
+
+  vendor:
+    type: "Party.organization"
+    required: false
+    description: "Product vendor/seller"
+
+  # Quality indicators
+  rating:
+    type: number
+    required: false
+    description: "Average rating (0-5)"
+    validation:
+      min: 0
+      max: 5
+
+  review_count:
+    type: integer
+    required: false
+    description: "Number of reviews"
+    validation:
+      min: 0
+
+  # Inventory
+  in_stock:
+    type: boolean
+    required: false
+    description: "Whether product is in stock"
+
+  quantity:
+    type: integer
+    required: false
+    description: "Available quantity"
+    validation:
+      min: 0
+
+  # Identifiers (various standards)
+  sku:
+    type: string
+    required: false
+    description: "Stock Keeping Unit"
+
+  ean:
+    type: string
+    required: false
+    description: "European Article Number"
+    validation:
+      pattern: "^[0-9]{13}$"
+
+  upc:
+    type: string
+    required: false
+    description: "Universal Product Code"
+    validation:
+      pattern: "^[0-9]{12}$"
+
+  gtin:
+    type: string
+    required: false
+    description: "Global Trade Item Number"
+
+  # Links
+  url:
+    type: string
+    required: false
+    description: "Product page URL"
+    validation:
+      format: "uri"
+
+  # Metadata
+  created_at:
+    type: datetime
+    required: false
+    description: "Product creation timestamp"
+
+  updated_at:
+    type: datetime
+    required: false
+    description: "Last update timestamp"
+
+# Platform-specific mappings
+platform_hints:
+  shopify:
+    id: "product.id"
+    title: "product.title"
+    description: "product.body_html"
+    price: "product.variants[0].price"
+    image: "product.image.src"
+
+  ebay:
+    id: "itemId"
+    title: "title"
+    description: "shortDescription"
+    price: "price.value"
+    image: "image.imageUrl"
+
+  amazon:
+    id: "ASIN"
+    title: "ItemInfo.Title.DisplayValue"
+    description: "ItemInfo.Features.DisplayValues"
+    price: "Offers.Listings[0].Price.Amount"
+    image: "Images.Primary.Large.URL"
+
+# Validation rules
+validators:
+  - name: "price_positive"
+    rule: "price >= 0"
+    severity: "error"
+    message: "Price must be positive"
+
+  - name: "title_not_empty"
+    rule: "title.length > 0"
+    severity: "error"
+    message: "Title cannot be empty"
+
+  - name: "valid_currency"
+    rule: "currency in ISO_4217_CODES"
+    severity: "error"
+    message: "Invalid currency code"
+
+  - name: "image_accessible"
+    rule: "HEAD(image) == 200"
+    severity: "warning"
+    message: "Product image URL not accessible"
+
+  - name: "rating_range"
+    rule: "rating >= 0 AND rating <= 5"
+    severity: "error"
+    message: "Rating must be between 0 and 5"
+
+# Quality scoring
+quality_score:
+  weights:
+    has_description: 0.15
+    has_image: 0.20
+    has_multiple_images: 0.10
+    has_brand: 0.10
+    has_category: 0.10
+    has_rating: 0.10
+    has_reviews: 0.10
+    price_reasonable: 0.15
+
+  min_acceptable_score: 0.60

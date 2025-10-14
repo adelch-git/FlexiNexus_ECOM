@@ -1,0 +1,17 @@
+{
+  "platform": "stripe",
+  "generation_timestamp": "2025-10-05T14:57:46.433111+00:00",
+  "schema_confidence": 0.75,
+  "overall_quality": 0.0,
+  "entity_count": 5,
+  "concept_count": 0,
+  "generation_time_ms": 590.4291000042576,
+  "semantic_coverage": {},
+  "field_mappings": {},
+  "generator_version": "1.0.0",
+  "config": {
+    "min_concept_confidence": 0.7,
+    "min_quality_score": 0.7,
+    "max_concepts": 200
+  }
+}

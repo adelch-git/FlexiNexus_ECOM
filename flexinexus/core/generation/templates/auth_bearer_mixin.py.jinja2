@@ -1,0 +1,21 @@
+"""Bearer Token Authentication Mixin - Auto-generated."""
+
+from typing import Dict
+
+
+class BearerAuthMixin:
+    """
+    Bearer token authentication mixin.
+    
+    Adds Authorization: Bearer <token> header to all requests.
+    """
+    
+    def _get_auth_headers(self) -> Dict[str, str]:
+        """Get Bearer authentication headers."""
+        if not hasattr(self, 'config') or not self.config.api_key:
+            raise ValueError("API key required for Bearer authentication")
+        
+        return {
+            "Authorization": f"Bearer {self.config.api_key}"
+        }
+

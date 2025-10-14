@@ -1,0 +1,161 @@
+{
+  "resource": {
+    "ItemSummary": {
+      "fields": {
+        "itemId": "id",
+        "title": "title",
+        "price.value": "price",
+        "price.currency": "currency",
+        "image.imageUrl": "image_url",
+        "itemWebUrl": "url",
+        "condition": "condition",
+        "categories[].categoryId": "category_id",
+        "categories[].categoryName": "category_name",
+        "seller.username": "seller_username",
+        "seller.feedbackPercentage": "seller_feedback_percentage",
+        "seller.feedbackScore": "seller_feedback_score",
+        "shippingOptions[].shippingCost.value": "shipping_cost",
+        "shippingOptions[].shippingCost.currency": "shipping_currency",
+        "shippingOptions[].shippingCostType": "shipping_type",
+        "localizedAspects[].name": "aspect_name",
+        "localizedAspects[].value": "aspect_value",
+        "buyingOptions": "buying_options",
+        "itemLocation.city": "item_city",
+        "itemLocation.country": "item_country",
+        "currentBidPrice.value": "current_bid",
+        "currentBidPrice.currency": "bid_currency"
+      },
+      "unknown": [
+        "itemHref",
+        "itemGroupHref",
+        "additionalImages",
+        "adultOnly",
+        "legacyItemId"
+      ],
+      "abstain": [
+        "thumbnailImages",
+        "itemGroupType",
+        "compatibilityMatch",
+        "compatibilityProperties"
+      ]
+    },
+    "Item": {
+      "fields": {
+        "itemId": "id",
+        "title": "title",
+        "shortDescription": "short_description",
+        "description": "description",
+        "price.value": "price",
+        "price.currency": "currency",
+        "image.imageUrl": "image_url",
+        "itemWebUrl": "url",
+        "condition": "condition",
+        "conditionDescription": "condition_description",
+        "categoryPath": "category_path",
+        "categoryId": "category_id",
+        "brand": "brand",
+        "mpn": "manufacturer_part_number",
+        "gtin": "global_trade_item_number",
+        "ean": "ean",
+        "upc": "upc",
+        "isbn": "isbn",
+        "seller.username": "seller_username",
+        "seller.feedbackPercentage": "seller_feedback_percentage",
+        "seller.feedbackScore": "seller_feedback_score",
+        "seller.sellerAccountType": "seller_account_type",
+        "shippingOptions[].shippingCost.value": "shipping_cost",
+        "shippingOptions[].shippingServiceCode": "shipping_service",
+        "shippingOptions[].type": "shipping_type",
+        "shippingOptions[].minEstimatedDeliveryDate": "min_delivery_date",
+        "shippingOptions[].maxEstimatedDeliveryDate": "max_delivery_date",
+        "shipToLocations.regionIncluded[].regionName": "ships_to",
+        "returnTerms.returnsAccepted": "returns_accepted",
+        "returnTerms.returnPeriod.value": "return_period_days",
+        "itemLocation.city": "item_city",
+        "itemLocation.stateOrProvince": "item_state",
+        "itemLocation.country": "item_country",
+        "itemLocation.postalCode": "item_postal_code",
+        "quantityAvailable": "quantity_available",
+        "lotSize": "lot_size",
+        "buyingOptions": "buying_options",
+        "itemAffiliateWebUrl": "affiliate_url",
+        "itemEndDate": "listing_end_date",
+        "estimatedAvailabilities[].deliveryOptions": "delivery_options"
+      },
+      "unknown": [
+        "itemHref",
+        "itemWebUrl",
+        "itemGroupHref",
+        "legacyItemId",
+        "itemCreationDate",
+        "topRatedBuyingExperience",
+        "priorityListing"
+      ],
+      "abstain": [
+        "localizedAspects",
+        "additionalImages",
+        "thumbnailImages",
+        "primaryProductReviewRating",
+        "productFicheWebUrl",
+        "enabledForGuestCheckout",
+        "eligibleForInlineCheckout"
+      ]
+    },
+    "SearchResult": {
+      "fields": {
+        "total": "total_results",
+        "limit": "page_size",
+        "offset": "offset",
+        "href": "search_url",
+        "next": "next_page_url",
+        "prev": "previous_page_url",
+        "itemSummaries[].itemId": "item_id",
+        "itemSummaries[].title": "item_title",
+        "itemSummaries[].price.value": "item_price",
+        "warnings[].category": "warning_category",
+        "warnings[].message": "warning_message"
+      },
+      "unknown": [
+        "refinement",
+        "autoCorrections"
+      ],
+      "abstain": [
+        "warnings[].errorId",
+        "warnings[].inputRefIds"
+      ]
+    },
+    "Category": {
+      "fields": {
+        "categoryId": "id",
+        "categoryName": "name",
+        "categoryTreeId": "tree_id",
+        "parentCategoryId": "parent_id",
+        "categoryTreeNodeLevel": "level",
+        "leafCategoryTreeNode": "is_leaf"
+      },
+      "unknown": [
+        "categoryTreeNodeAncestors"
+      ],
+      "abstain": [
+        "categorySubtreeNodeHrefs"
+      ]
+    },
+    "Seller": {
+      "fields": {
+        "username": "username",
+        "feedbackPercentage": "feedback_percentage",
+        "feedbackScore": "feedback_score",
+        "sellerAccountType": "account_type"
+      },
+      "unknown": [
+        "sellerLegalInfo",
+        "registrationDate"
+      ],
+      "abstain": [
+        "logo",
+        "sellerWebUrl"
+      ]
+    }
+  }
+}
+

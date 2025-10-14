@@ -1,0 +1,17 @@
+{
+  "platform": "github",
+  "generation_timestamp": "2025-10-05T14:14:01.161318+00:00",
+  "schema_confidence": 0.75,
+  "overall_quality": 0.0,
+  "entity_count": 3,
+  "concept_count": 0,
+  "generation_time_ms": 1518.9835999990464,
+  "semantic_coverage": {},
+  "field_mappings": {},
+  "generator_version": "1.0.0",
+  "config": {
+    "min_concept_confidence": 0.7,
+    "min_quality_score": 0.7,
+    "max_concepts": 200
+  }
+}

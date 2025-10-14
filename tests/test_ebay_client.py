@@ -3,13 +3,18 @@ import pathlib
 import sys
 
 import pytest
+from dotenv import load_dotenv
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BACKEND_DIR = ROOT / "curateur-cadeaux" / "backend"
+
+# Load .env BEFORE credential check
+load_dotenv(ROOT / ".env")
+
+BACKEND_DIR = ROOT / "flexinexus"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.services.ebay_client import EbayClient
+from flexinexus.core.services.ebay_client import EbayClient
 
 
 @pytest.mark.skipif(not os.getenv("EBAY_CLIENT_ID"), reason="No eBay creds")

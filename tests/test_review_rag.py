@@ -2,12 +2,12 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BACKEND_DIR = ROOT / "curateur-cadeaux" / "backend"
+BACKEND_DIR = ROOT / "flexinexus"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.config import Settings
-from app.services.rag import ReviewRAG
+from flexinexus.core.config import Settings
+from flexinexus.core.services.rag import ReviewRAG
 
 
 def test_review_rag_highlights_are_trimmed_and_deduplicated():

@@ -1,0 +1,23 @@
+{
+  "temp_files": [
+    "tmp_block.txt",
+    "test_run_report.json",
+    "test_run_report_prod.json",
+    "audit_results.json",
+    "boamp_discovery_results.json",
+    "boamp_search_test_results.json",
+    "core_engine_validation_results.json",
+    "ebay_production_test_results.json",
+    "validation_results.json",
+    "test_run_report.json"
+  ],
+  "duplicate_code": [],
+  "circular_imports": [],
+  "todos_fixmes": [],
+  "mock_usage": [],
+  "unused_imports": [],
+  "obsolete_docs": [
+    "audit_post_implementation.py - Consider moving to tools/ directory",
+    "audit_technical_debt.py - Consider moving to tools/ directory"
+  ]
+}

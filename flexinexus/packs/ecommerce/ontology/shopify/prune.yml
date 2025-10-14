@@ -1,0 +1,6 @@
+prune:
+  # Shopify heuristics: prune default collections/tags that add noise
+  category_ids: []
+  keywords: ["default collection", "sale-random"]
+  concepts: []
+

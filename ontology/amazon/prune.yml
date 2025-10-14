@@ -1,0 +1,6 @@
+prune:
+  # Prune Kindle/eBooks from physical gifts flows
+  category_ids: []
+  keywords: ["ebook", "kindle"]
+  concepts: []
+

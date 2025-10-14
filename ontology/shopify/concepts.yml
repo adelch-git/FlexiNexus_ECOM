@@ -1,0 +1,105 @@
+version: "1.0"
+platform: shopify
+extracted_date: 2025-10-07
+language: en
+
+concepts:
+  product:
+    include_keywords:
+      - "product"
+      - "item"
+      - "merchandise"
+      - "goods"
+      - "inventory"
+      - "variant"
+      - "product variant"
+      - "sku"
+      - "collection"
+    exclude_keywords:
+      - "deleted"
+      - "archived"
+      - "draft"
+      - "out of stock"
+    synonyms:
+      - "product"
+      - "item"
+      - "merchandise"
+      - "goods"
+      - "inventory item"
+    quality_score: 0.95
+
+  order:
+    include_keywords:
+      - "order"
+      - "purchase"
+      - "sale"
+      - "transaction"
+      - "checkout"
+      - "order item"
+      - "line item"
+    exclude_keywords:
+      - "canceled"
+      - "refunded"
+      - "failed"
+      - "pending"
+    synonyms:
+      - "order"
+      - "purchase"
+      - "sale"
+      - "transaction"
+    quality_score: 0.94
+
+  customer:
+    include_keywords:
+      - "customer"
+      - "buyer"
+      - "client"
+      - "shopper"
+      - "user"
+      - "account"
+      - "customer profile"
+    exclude_keywords:
+      - "deleted"
+      - "disabled"
+      - "test"
+    synonyms:
+      - "customer"
+      - "buyer"
+      - "client"
+      - "shopper"
+      - "account"
+    quality_score: 0.93
+
+  collection:
+    include_keywords:
+      - "collection"
+      - "category"
+      - "product group"
+      - "smart collection"
+      - "custom collection"
+    exclude_keywords:
+      - "deleted"
+      - "hidden"
+    synonyms:
+      - "collection"
+      - "category"
+      - "product group"
+    quality_score: 0.90
+
+  inventory:
+    include_keywords:
+      - "inventory"
+      - "stock"
+      - "quantity"
+      - "available"
+      - "inventory level"
+      - "inventory item"
+    exclude_keywords:
+      - "out of stock"
+      - "discontinued"
+    synonyms:
+      - "inventory"
+      - "stock"
+      - "quantity"
+      - "availability"
+    quality_score: 0.91

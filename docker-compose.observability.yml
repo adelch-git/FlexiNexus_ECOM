@@ -1,0 +1,178 @@
+version: '3.8'
+
+networks:
+  flexinexus-observability:
+    driver: bridge
+
+volumes:
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+  jaeger_data:
+    driver: local
+
+services:
+  # =============================================================================
+  # FlexiNexus Backend (with OpenTelemetry)
+  # =============================================================================
+  flexinexus-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: flexinexus-backend
+    networks:
+      - flexinexus-observability
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - OTEL_SERVICE_NAME=flexinexus-backend
+      - OTEL_SERVICE_VERSION=0.2.0
+      - JAEGER_ENDPOINT=jaeger
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - PROMETHEUS_ENABLED=true
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - redis
+      - jaeger
+      - otel-collector
+    labels:
+      - "prometheus.io/scrape=true"
+      - "prometheus.io/port=8000"
+      - "prometheus.io/path=/metrics"
+
+  # =============================================================================
+  # Redis Cache
+  # =============================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: flexinexus-redis
+    networks:
+      - flexinexus-observability
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+
+  # =============================================================================
+  # OpenTelemetry Collector
+  # =============================================================================
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    container_name: flexinexus-otel-collector
+    networks:
+      - flexinexus-observability
+    ports:
+      - "4317:4317"   # OTLP gRPC receiver
+      - "4318:4318"   # OTLP HTTP receiver
+      - "8889:8889"   # Prometheus metrics
+    volumes:
+      - ./config/otel-collector.yml:/etc/otel-collector-config.yml
+    command: [--config=/etc/otel-collector-config.yml]
+    depends_on:
+      - jaeger
+      - prometheus
+
+  # =============================================================================
+  # Jaeger (Distributed Tracing)
+  # =============================================================================
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: flexinexus-jaeger
+    networks:
+      - flexinexus-observability
+    ports:
+      - "16686:16686"  # Jaeger UI
+      - "14268:14268"  # Jaeger HTTP collector
+      - "6831:6831/udp"
+      - "6832:6832/udp"
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+      - SPAN_STORAGE_TYPE=memory
+    volumes:
+      - jaeger_data:/tmp
+
+  # =============================================================================
+  # Prometheus (Metrics Collection)
+  # =============================================================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: flexinexus-prometheus
+    networks:
+      - flexinexus-observability
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--storage.tsdb.retention.time=30d'
+      - '--web.enable-lifecycle'
+    restart: unless-stopped
+
+  # =============================================================================
+  # Grafana (Visualization)
+  # =============================================================================
+  grafana:
+    image: grafana/grafana:latest
+    container_name: flexinexus-grafana
+    networks:
+      - flexinexus-observability
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=flexinexus2024
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_INSTALL_PLUGINS=grafana-piechart-panel
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./config/grafana/flexinexus-dashboard.json:/var/lib/grafana/dashboards/flexinexus.json
+      - ./config/grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  # =============================================================================
+  # AlertManager (Optional - for production alerts)
+  # =============================================================================
+  alertmanager:
+    image: prom/alertmanager:latest
+    container_name: flexinexus-alertmanager
+    networks:
+      - flexinexus-observability
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./config/alertmanager.yml:/etc/alertmanager/alertmanager.yml
+    command:
+      - '--config.file=/etc/alertmanager/alertmanager.yml'
+      - '--storage.path=/alertmanager'
+      - '--web.external-url=http://localhost:9093'
+    restart: unless-stopped
+
+  # =============================================================================
+  # Node Exporter (System Metrics)
+  # =============================================================================
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: flexinexus-node-exporter
+    networks:
+      - flexinexus-observability
+    ports:
+      - "9100:9100"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - '--path.procfs=/host/proc'
+      - '--path.rootfs=/rootfs'
+      - '--path.sysfs=/host/sys'
+      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)'
+    restart: unless-stopped

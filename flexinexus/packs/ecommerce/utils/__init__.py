@@ -1,0 +1,1 @@
+"""Utils stub for e-commerce pack."""

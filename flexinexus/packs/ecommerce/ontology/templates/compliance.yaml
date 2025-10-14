@@ -1,0 +1,310 @@
+version: "1.0"
+pack: ecommerce
+concept: Compliance
+description: "Product compliance and regulatory information for e-commerce platforms"
+extends: "Core.Metadata"
+
+properties:
+  # Identifiers
+  product_id:
+    type: string
+    required: true
+    description: "Product ID this compliance info belongs to"
+    relation: "Product"
+
+  # GTIN (Global Trade Item Number)
+  gtin:
+    type: string
+    required: false
+    description: "GTIN/EAN/UPC/ISBN barcode"
+    validation:
+      pattern: "^[0-9X]{8,14}$"
+      checksum: true
+    examples:
+      - "0012345678905"  # UPC-A (12 digits)
+      - "5901234123457"  # EAN-13 (13 digits)
+      - "978-0-596-52068-7"  # ISBN-13
+    transforms:
+      - "normalize_gtin"  # Remove dashes, spaces
+      - "validate_checksum"
+
+  gtin_type:
+    type: string
+    required: false
+    description: "Type of GTIN code"
+    validation:
+      enum: ["GTIN-8", "GTIN-12", "GTIN-13", "GTIN-14", "ISBN-10", "ISBN-13", "UPC", "EAN"]
+    computed: "detect_gtin_type(gtin)"
+
+  # MPN (Manufacturer Part Number)
+  mpn:
+    type: string
+    required: false
+    description: "Manufacturer Part Number"
+    validation:
+      min_length: 1
+      max_length: 70
+      pattern: "^[a-zA-Z0-9-_]+$"
+    examples:
+      - "MPN-12345"
+      - "ABC-XYZ-789"
+
+  # Brand (Required for many marketplaces)
+  brand:
+    type: string
+    required: false
+    description: "Product brand name"
+    validation:
+      min_length: 1
+      max_length: 100
+    examples:
+      - "Apple"
+      - "Samsung"
+      - "Nike"
+
+  # Manufacturer
+  manufacturer:
+    type: string
+    required: false
+    description: "Manufacturer name"
+    validation:
+      min_length: 1
+      max_length: 100
+
+  # Country of Origin
+  country_of_origin:
+    type: string
+    required: false
+    description: "Country where product was manufactured (ISO 3166-1 alpha-2)"
+    validation:
+      pattern: "^[A-Z]{2}$"
+      enum: ["US", "CN", "DE", "FR", "GB", "IT", "ES", "JP", "KR", "IN", "BR", "MX", "CA", "AU"]
+    examples:
+      - "US"  # United States
+      - "CN"  # China
+      - "DE"  # Germany
+
+  # Certifications
+  certifications:
+    type: array
+    items: string
+    required: false
+    description: "Product certifications (CE, FCC, RoHS, etc.)"
+    examples:
+      - ["CE", "RoHS", "FCC"]
+      - ["FDA", "USDA Organic"]
+
+  # Safety & Warnings
+  safety_warnings:
+    type: array
+    items: string
+    required: false
+    description: "Safety warnings and hazard information"
+    examples:
+      - ["Choking hazard - small parts", "Not suitable for children under 3"]
+
+  age_restriction:
+    type: integer
+    required: false
+    description: "Minimum age requirement (years)"
+    validation:
+      min: 0
+      max: 100
+    examples:
+      - 18  # Adult only
+      - 13  # Teen
+      - 3   # Young children
+
+  # Regulatory
+  requires_prescription:
+    type: boolean
+    required: false
+    description: "Whether product requires prescription"
+    default: false
+
+  restricted_shipping:
+    type: boolean
+    required: false
+    description: "Whether product has shipping restrictions"
+    default: false
+
+  restricted_countries:
+    type: array
+    items: string
+    required: false
+    description: "Countries where product cannot be shipped (ISO 3166-1 alpha-2)"
+    validation:
+      pattern: "^[A-Z]{2}$"
+
+  # Hazmat
+  is_hazmat:
+    type: boolean
+    required: false
+    description: "Whether product is hazardous material"
+    default: false
+
+  hazmat_class:
+    type: string
+    required: false
+    description: "Hazmat classification (if applicable)"
+    validation:
+      enum: ["Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7", "Class 8", "Class 9"]
+
+  # Battery
+  contains_battery:
+    type: boolean
+    required: false
+    description: "Whether product contains battery"
+    default: false
+
+  battery_type:
+    type: string
+    required: false
+    description: "Type of battery"
+    validation:
+      enum: ["lithium-ion", "lithium-metal", "alkaline", "nickel-metal-hydride", "lead-acid"]
+
+  # Warranty
+  warranty_duration:
+    type: integer
+    required: false
+    description: "Warranty duration in months"
+    validation:
+      min: 0
+      max: 600  # 50 years max
+
+  warranty_type:
+    type: string
+    required: false
+    description: "Type of warranty"
+    validation:
+      enum: ["manufacturer", "seller", "extended", "limited", "lifetime"]
+
+  # Timestamps
+  compliance_verified_at:
+    type: datetime
+    required: false
+    description: "When compliance was last verified"
+
+  compliance_expires_at:
+    type: datetime
+    required: false
+    description: "When compliance expires (if applicable)"
+
+# Platform-specific mappings
+platform_hints:
+  ebay:
+    gtin: "product.gtin"
+    mpn: "product.mpn"
+    brand: "product.brand"
+    country_of_origin: "product.countryOfOrigin"
+
+  amazon:
+    gtin: "ItemInfo.ExternalIds.EANs[0]"
+    mpn: "ItemInfo.ManufactureInfo.PartNumber"
+    brand: "ItemInfo.ByLineInfo.Brand.DisplayValue"
+    manufacturer: "ItemInfo.ManufactureInfo.Manufacturer"
+
+  shopify:
+    gtin: "product.variants[0].barcode"
+    brand: "product.vendor"
+    country_of_origin: "product.metafields.country_of_origin"
+
+# Validators
+validators:
+  - name: "gtin_format"
+    rule: "gtin matches ^[0-9X]{8,14}$"
+    severity: "error"
+    message: "GTIN must be 8-14 digits (or X for ISBN-10)"
+
+  - name: "gtin_checksum"
+    rule: "validate_gtin_checksum(gtin)"
+    severity: "warning"
+    message: "GTIN checksum validation failed"
+
+  - name: "mpn_required_if_no_gtin"
+    rule: "gtin OR mpn"
+    severity: "warning"
+    message: "Either GTIN or MPN should be provided"
+
+  - name: "brand_required"
+    rule: "brand is not empty"
+    severity: "warning"
+    message: "Brand is required for most marketplaces"
+
+  - name: "country_code_valid"
+    rule: "country_of_origin matches ^[A-Z]{2}$"
+    severity: "error"
+    message: "Country code must be ISO 3166-1 alpha-2 (2 uppercase letters)"
+
+  - name: "age_restriction_valid"
+    rule: "age_restriction >= 0 AND age_restriction <= 100"
+    severity: "error"
+    message: "Age restriction must be between 0 and 100"
+
+  - name: "warranty_duration_valid"
+    rule: "warranty_duration >= 0 AND warranty_duration <= 600"
+    severity: "error"
+    message: "Warranty duration must be between 0 and 600 months"
+
+# Business rules
+business_rules:
+  - name: "ebay_requires_gtin_or_mpn"
+    platforms: ["ebay"]
+    rule: "gtin OR mpn"
+    severity: "error"
+    message: "eBay requires either GTIN or MPN for most categories"
+
+  - name: "amazon_requires_gtin"
+    platforms: ["amazon"]
+    rule: "gtin is not empty"
+    severity: "error"
+    message: "Amazon requires GTIN for most categories"
+
+  - name: "brand_required_for_new_items"
+    platforms: ["ebay", "amazon"]
+    rule: "brand is not empty"
+    severity: "error"
+    message: "Brand is required for new items on eBay and Amazon"
+
+# Transforms
+transforms:
+  - name: "normalize_gtin"
+    description: "Remove dashes, spaces from GTIN"
+    function: "remove_non_numeric"
+
+  - name: "validate_checksum"
+    description: "Validate GTIN checksum"
+    function: "validate_gtin_checksum"
+
+  - name: "detect_gtin_type"
+    description: "Auto-detect GTIN type from length"
+    function: "detect_gtin_type_from_length"
+
+# Examples
+examples:
+  - description: "Electronics product with full compliance"
+    data:
+      product_id: "prod_12345"
+      gtin: "0012345678905"
+      gtin_type: "GTIN-12"
+      mpn: "ABC-123"
+      brand: "TechBrand"
+      manufacturer: "TechCorp Inc."
+      country_of_origin: "CN"
+      certifications: ["CE", "FCC", "RoHS"]
+      contains_battery: true
+      battery_type: "lithium-ion"
+      warranty_duration: 12
+      warranty_type: "manufacturer"
+
+  - description: "Fashion product with minimal compliance"
+    data:
+      product_id: "prod_67890"
+      gtin: "5901234123457"
+      gtin_type: "EAN-13"
+      brand: "FashionBrand"
+      country_of_origin: "IT"
+      warranty_duration: 6
+      warranty_type: "limited"
+

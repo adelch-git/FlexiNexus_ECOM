@@ -2,13 +2,13 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BACKEND_DIR = ROOT / "curateur-cadeaux" / "backend"
+BACKEND_DIR = ROOT / "flexinexus"
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.config import Settings
-from app.models.products import Product
-from app.services.catalog_cache import CatalogCache
+from flexinexus.core.config import Settings
+from flexinexus.core.models.products import Product
+from flexinexus.core.services.catalog_cache import CatalogCache
 
 
 def _make_product(asin: str, title: str) -> Product:

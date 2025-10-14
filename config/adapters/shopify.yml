@@ -1,0 +1,349 @@
+# Shopify Adapter Configuration
+# Production-ready configuration for Shopify REST API and GraphQL
+
+platform_name: shopify
+api_version: "2024-01"
+base_url: "https://{shop}.myshopify.com/admin/api/{version}"
+graphql_url: "https://{shop}.myshopify.com/admin/api/{version}/graphql.json"
+
+authentication:
+  type: api_key
+  key_name: X-Shopify-Access-Token
+  api_key: "{access_token}"  # To be replaced with actual token
+
+endpoints:
+  # REST API endpoints
+  search:
+    url: "/products.json"
+    method: GET
+    params:
+      limit: 250  # Shopify max
+      fields: "id,title,handle,product_type,vendor,tags,variants,images,created_at,updated_at"
+
+  item_details:
+    url: "/products/{item_id}.json"
+    method: GET
+
+  taxonomy:
+    url: "/custom_collections.json"
+    method: GET
+    params:
+      limit: 250
+
+  smart_collections:
+    url: "/smart_collections.json"
+    method: GET
+    params:
+      limit: 250
+
+  metafields:
+    url: "/products/{product_id}/metafields.json"
+    method: GET
+
+  # GraphQL endpoint for complex queries
+  graphql:
+    url: "/graphql.json"
+    method: POST
+    headers:
+      Content-Type: "application/json"
+
+# Field mappings for data normalization
+field_mappings:
+  search:
+    - source_path: "id"
+      target_field: "id"
+      required: true
+    - source_path: "title"
+      target_field: "title"
+      required: true
+    - source_path: "handle"
+      target_field: "handle"
+    - source_path: "variants.0.price"
+      target_field: "price"
+      transform: "to_float"
+    - source_path: "images.0.src"
+      target_field: "image"
+      transform: "url_normalize"
+    - source_path: "product_type"
+      target_field: "category"
+    - source_path: "vendor"
+      target_field: "brand"
+    - source_path: "tags"
+      target_field: "tags"
+      transform: "join_list"
+    - source_path: "variants"
+      target_field: "variants"
+
+  normalize:
+    - source_path: "id"
+      target_field: "id"
+      required: true
+    - source_path: "title"
+      target_field: "title"
+      required: true
+    - source_path: "price"
+      target_field: "price"
+      transform: "to_float"
+    - source_path: "image"
+      target_field: "image"
+    - source_path: "handle"
+      target_field: "url"
+      transform: "shopify_url_transform"
+    - source_path: "category"
+      target_field: "categories"
+      transform: "to_list"
+    - source_path: "brand"
+      target_field: "brand"
+    - source_path: "tags"
+      target_field: "tags"
+
+  taxonomy:
+    - source_path: "id"
+      target_field: "collection_id"
+    - source_path: "title"
+      target_field: "collection_name"
+    - source_path: "handle"
+      target_field: "collection_handle"
+    - source_path: "products_count"
+      target_field: "product_count"
+
+# GraphQL queries for advanced operations
+graphql_queries:
+  products_search:
+    query: |
+      query($first: Int!, $query: String!, $after: String) {
+        products(first: $first, query: $query, after: $after) {
+          edges {
+            node {
+              id
+              title
+              handle
+              productType
+              vendor
+              tags
+              createdAt
+              updatedAt
+              variants(first: 10) {
+                edges {
+                  node {
+                    id
+                    title
+                    price
+                    compareAtPrice
+                    availableForSale
+                    inventoryQuantity
+                    image {
+                      url
+                      altText
+                    }
+                  }
+                }
+              }
+              images(first: 5) {
+                edges {
+                  node {
+                    url
+                    altText
+                  }
+                }
+              }
+              metafields(first: 20) {
+                edges {
+                  node {
+                    namespace
+                    key
+                    value
+                    type
+                  }
+                }
+              }
+            }
+            cursor
+          }
+          pageInfo {
+            hasNextPage
+            hasPreviousPage
+          }
+        }
+      }
+
+  collections_with_products:
+    query: |
+      query($first: Int!) {
+        collections(first: $first) {
+          edges {
+            node {
+              id
+              title
+              handle
+              description
+              productsCount
+              products(first: 10) {
+                edges {
+                  node {
+                    id
+                    title
+                    productType
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+  product_details:
+    query: |
+      query($id: ID!) {
+        product(id: $id) {
+          id
+          title
+          description
+          handle
+          productType
+          vendor
+          tags
+          createdAt
+          updatedAt
+          status
+          variants(first: 100) {
+            edges {
+              node {
+                id
+                title
+                price
+                compareAtPrice
+                availableForSale
+                inventoryQuantity
+                weight
+                weightUnit
+                selectedOptions {
+                  name
+                  value
+                }
+                image {
+                  url
+                  altText
+                }
+              }
+            }
+          }
+          images(first: 10) {
+            edges {
+              node {
+                url
+                altText
+              }
+            }
+          }
+          metafields(first: 50) {
+            edges {
+              node {
+                namespace
+                key
+                value
+                type
+              }
+            }
+          }
+          seo {
+            title
+            description
+          }
+        }
+      }
+
+# Cache settings
+cache_settings:
+  taxonomy: 21600      # 6 hours
+  collections: 7200    # 2 hours
+  item_details: 3600   # 1 hour
+  search_results: 300  # 5 minutes
+
+# Rate limits (Shopify's standard limits)
+rate_limits:
+  default: 40          # 40 requests per app per store per minute
+  plus: 80            # Shopify Plus stores
+  graphql: 1000       # GraphQL query cost limit
+
+# Transformation functions specific to Shopify
+transformations:
+  shopify_url_transform: |
+    lambda handle, shop: f"https://{shop}.myshopify.com/products/{handle}"
+
+  to_list: |
+    lambda value: [value] if isinstance(value, str) else value if isinstance(value, list) else []
+
+  parse_metafields: |
+    lambda metafields: {
+      mf.get('key'): mf.get('value')
+      for mf in metafields
+      if isinstance(mf, dict)
+    }
+
+# Validation rules
+validation_rules:
+  required_config:
+    - shop_domain
+    - access_token
+
+  shop_domain_pattern: "^[a-z0-9-]+$"
+
+  supported_currencies:
+    - USD
+    - EUR
+    - GBP
+    - CAD
+    - AUD
+    - JPY
+
+# Webhook support for real-time updates
+webhooks:
+  supported_topics:
+    - products/create
+    - products/update
+    - products/delete
+    - collections/create
+    - collections/update
+    - collections/delete
+    - inventory_levels/update
+
+  endpoint_template: "https://your-app.com/webhooks/shopify/{topic}"
+
+  verification:
+    hmac_header: "X-Shopify-Hmac-Sha256"
+    topic_header: "X-Shopify-Topic"
+    shop_header: "X-Shopify-Shop-Domain"
+
+# Multi-store support configuration
+multi_store:
+  enabled: true
+  max_stores_per_instance: 100
+  store_routing_strategy: "domain_based"  # domain_based, header_based
+
+# Error handling and retry configuration
+error_handling:
+  retry_attempts: 3
+  retry_delay_base: 1.0  # seconds
+  retry_delay_max: 60.0  # seconds
+
+  retriable_errors:
+    - 429  # Rate limit
+    - 502  # Bad gateway
+    - 503  # Service unavailable
+    - 504  # Gateway timeout
+
+  circuit_breaker:
+    failure_threshold: 5
+    recovery_timeout: 300  # seconds
+
+# Performance optimization
+performance:
+  connection_pool_size: 10
+  request_timeout: 30
+  max_concurrent_requests: 5
+
+  bulk_operations:
+    enabled: true
+    max_operations_per_bulk: 10000
+    poll_interval: 5  # seconds

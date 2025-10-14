@@ -1,0 +1,44 @@
+# Gift Genie (FlexiNexus) - Core Requirements
+# =====================================================
+# Minimal dependencies for production deployment
+# Install: pip install -r requirements/requirements-core.txt
+
+# Core FastAPI & Web
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.4.2
+pydantic-settings==2.0.3
+python-multipart==0.0.9
+httpx==0.27.0
+aiofiles==23.2.0
+python-dotenv==1.0.1
+
+# Data Processing
+pyyaml==6.0.1
+jinja2==3.1.2
+
+# Database & Cache
+redis==5.0.1
+sqlalchemy==2.0.23
+psycopg2-binary==2.9.9
+
+# Security
+cryptography==41.0.7
+PyJWT==2.8.0
+bcrypt==4.1.1
+passlib[bcrypt]==1.7.4
+
+# API Documentation
+jsonschema==4.20.0
+prance==23.6.21.0
+ruamel.yaml==0.18.5
+
+# Data Processing & Quality
+beautifulsoup4==4.12.2
+lxml==4.9.3
+
+# Utilities
+click==8.1.7
+tqdm==4.66.1
+loguru==0.7.2
+typing-extensions>=4.8.0

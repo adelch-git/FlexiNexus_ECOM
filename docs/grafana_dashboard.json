@@ -1,0 +1,56 @@
+{
+  "title": "Gift Genie — Runtime",
+  "tags": ["giftgenie"],
+  "panels": [
+    {
+      "type": "stat",
+      "title": "p95 Suggestions (5m)",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(gift_genie_http_request_duration_seconds_bucket{endpoint=\"/api/v1/suggestions\"}[5m])) by (le)) * 1000",
+          "legendFormat": "p95 ms"
+        }
+      ]
+    },
+    {
+      "type": "graph",
+      "title": "Adapter Failures by Code",
+      "targets": [
+        {
+          "expr": "sum(increase(gift_genie_adapter_failures_total[5m])) by (platform,code)",
+          "legendFormat": "{{platform}} {{code}}"
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Shopify GraphQL Cost %",
+      "targets": [
+        {"expr": "gift_genie_adapter_graphql_cost_percent{platform=\"shopify\"}"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Backoff Hits (5m)",
+      "targets": [
+        {"expr": "sum(increase(gift_genie_adapter_backoff_hits_total[5m])) by (platform)"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "SLA Hot/Cold",
+      "targets": [
+        {"expr": "gift_genie_sla_threshold_ms{type=\"hot\"}", "legendFormat": "hot"},
+        {"expr": "gift_genie_sla_threshold_ms{type=\"cold\"}", "legendFormat": "cold"}
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Services Up",
+      "targets": [
+        {"expr": "gift_genie_service_up", "legendFormat": "{{service}}"}
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,71 @@
+version: "1.0"
+pack: ecommerce
+purpose: "LLM Copilot configuration for e-commerce field mapping"
+
+system_prompt: |
+  You are an expert e-commerce API integration specialist.
+  Your role is to map API fields to canonical e-commerce concepts with high precision.
+
+  Rules:
+  1. ONLY return valid JSON matching the provided schema
+  2. Use ONLY concepts from the e-commerce ontology (Product, Price, Category, Brand, etc.)
+  3. Confidence score must reflect your certainty (0.0 - 1.0)
+  4. If uncertain (confidence < 0.7), set decision to "ABSTAIN"
+  5. Never hallucinate or invent concepts
+  6. Consider field name, type, sample values, and documentation
+
+user_prompt_template: |
+  Map this API field to a canonical e-commerce concept:
+
+  Field Name: {field_name}
+  Field Type: {field_type}
+  Sample Values: {sample_values}
+  API Documentation: {doc_snippet}
+
+  Available Concepts: {available_concepts}
+
+  Respond with JSON only:
+  {{
+    "concept": "Product.price",
+    "confidence": 0.95,
+    "reasoning": "Field name 'price' and numeric type match Product.price concept",
+    "decision": "ACCEPT"  // ACCEPT, SUGGEST, or ABSTAIN
+  }}
+
+reasoning_guidelines:
+  - Explain WHY you chose this concept
+  - Mention key evidence (name match, type match, sample match)
+  - Note any concerns or ambiguities
+
+decision_thresholds:
+  accept_min: 0.85
+  suggest_min: 0.70
+  abstain_below: 0.70
+
+json_schema:
+  type: object
+  required: ["concept", "confidence", "reasoning", "decision"]
+  properties:
+    concept:
+      type: string
+      description: "Canonical concept from ontology (e.g., Product.title)"
+    confidence:
+      type: number
+      minimum: 0.0
+      maximum: 1.0
+      description: "Confidence score for this mapping"
+    reasoning:
+      type: string
+      description: "Explanation of why this mapping was chosen"
+    decision:
+      type: string
+      enum: ["ACCEPT", "SUGGEST", "ABSTAIN"]
+      description: "Mapping decision based on confidence"
+    alternatives:
+      type: array
+      items:
+        type: object
+        properties:
+          concept: {type: string}
+          confidence: {type: number}
+      description: "Alternative concepts if uncertain"

@@ -1,0 +1,1684 @@
+{
+  "health": {
+    "status": "ok",
+    "app": {
+      "name": "Curateur Cadeaux",
+      "version": "0.2.0",
+      "environment": "local"
+    },
+    "platforms": {
+      "default": "ebay",
+      "amazon": {
+        "configured": false,
+        "host": "webservices.amazon.fr",
+        "region": "eu-west-1",
+        "default": false
+      },
+      "ebay": {
+        "configured": true,
+        "env": "prod",
+        "default": true
+      }
+    },
+    "paapi": {
+      "configured": false,
+      "host": "webservices.amazon.fr",
+      "region": "eu-west-1",
+      "default": false
+    },
+    "llm": {
+      "configured": true,
+      "provider": "openai"
+    },
+    "redis": {
+      "enabled": false
+    }
+  },
+  "suggestions_fishing": {
+    "status": 200,
+    "body": {
+      "query": "gift ideas for my dad who loves fishing",
+      "mode": "gift",
+      "items": [
+        {
+          "product": {
+            "asin": "v1|396884488404|0",
+            "title": "Telescopic Fishing Rod and Spinning or Spinning Fishing Reel Combination",
+            "url": "https://www.ebay.com/itm/396884488404?_skw=fishing+fishing+rod+fishing+reel&hash=item5c6828b0d4:g:ub0AAeSw5QxofZf-&amdata=enc%3AAQAKAAABAPeG5RIuIyokJHJy903%2F5Uaat%2BAbqXpLmTNdS%2BdBxaOkNT6aEdxIvrBpPuwfwQFdAl28dXtiN7eZeFz%2BX0urvAsQCxPIOkgRGsnIkItoJgsEmraJhh1WtiovnP5zjvBxib15nZczzd0Wyal8KDVV9rVfd%2F7JOFYOfuhESWeQ9Uwsi47V5lD0wkwkzAZtMlMd4rsLNWsU1XeZN6vtUUWWKYKrCnBfE0181TqpAP3MSDZ5wzCGeTRhUecwMCOpKt3Gov67seT3PSqu2Akifigv09TTEfXu8a9cM2BLmx9ti02ml8k%2FIfLGW0t8AEZeuh2S5TQfEMu7Zebg18VbS7ODSas%3D",
+            "price": 49.99,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/ub0AAeSw5QxofZf-/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "Rod & Reel Combos",
+              "Sporting Goods",
+              "Fishing"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "US",
+            "brand": null
+          },
+          "reason": "Idee pour pere fan de fishing.",
+          "score": 1.85,
+          "bullets": [
+            "49.99 USD"
+          ],
+          "badges": []
+        },
+        {
+          "product": {
+            "asin": "v1|375936914911|644777645569",
+            "title": "Mini Portable Pocket Fish Pen Shape Aluminum Alloy Fishing Rod Pole Reel NEW",
+            "url": "https://www.ebay.com/itm/375936914911?_skw=fishing+fishing+rod+fishing+reel&hash=item57879615df:g:4ZMAAOSw7xpnje94",
+            "price": 11.99,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/4ZMAAOSw7xpnje94/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "Rods & Poles",
+              "Sporting Goods",
+              "Fishing"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "US",
+            "brand": null
+          },
+          "reason": "Idee pour pere fan de fishing.",
+          "score": 1.85,
+          "bullets": [
+            "11.99 USD"
+          ],
+          "badges": []
+        },
+        {
+          "product": {
+            "asin": "v1|235455966154|0",
+            "title": "Telescopic Carbon Fiber Fishing Rod Pole Reel Combo Sea Saltwater Freshwater",
+            "url": "https://www.ebay.com/itm/235455966154?_skw=fishing+fishing+rod+fishing+reel&hash=item36d244ebca:g:5~YAAOSw4Yxl4rv7&amdata=enc%3AAQAKAAABAPeG5RIuIyokJHJy903%2F5Uak3O3ss%2FpXnnV57gQxsFBCynCT7CcEwfaz%2BKYSBiR%2FB6pEQKmydBIqQzkPin5%2ByYf1nUXx9Z5bdaaI%2F7J8cz6LT5d72yku8UVzVxlpKU6FQB784V4%2FCwIo6sPcC9eKnkI%2B3fw72A4PHhnMyNARdX%2BMMJbCv9IAdEwkVPCKHZOkei%2BhZpBtQb4GZZFhiS1J7uCeumPAT29hJNg%2FXm3kO9pSQ4gZ2JH5iQ6TcHmlm9gfngepFjRzbB%2BCrFc05hu9rRlyihxWTYjCnnH0DC9E3f111uECvZxwP66lOCKCWxUifJm5vggNlW5QPE%2B1Re%2FTE7E%3D",
+            "price": 35.75,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/5~YAAOSw4Yxl4rv7/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "Rod & Reel Combos",
+              "Rods & Poles",
+              "Sporting Goods",
+              "Fishing"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "US",
+            "brand": null
+          },
+          "reason": "Idee pour pere fan de fishing.",
+          "score": 1.85,
+          "bullets": [
+            "35.75 USD"
+          ],
+          "badges": []
+        }
+      ],
+      "gift_notes": "Pensez a ajouter un emballage cadeau et un mot personnalise.",
+      "note": null,
+      "timings_ms": {
+        "llm_ms": 2855.16,
+        "ebay_ms": 2852.68,
+        "total_ms": 5735.55
+      },
+      "debug": {
+        "request": {
+          "query": "gift ideas for my dad who loves fishing",
+          "language": "fr",
+          "mode": "gift",
+          "page_size": 3,
+          "force_slots": null
+        },
+        "platform": "ebay",
+        "llm": {
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "temperature": 0.1,
+          "duration_ms": 2855.16,
+          "retries": 1,
+          "source": "llm"
+        },
+        "slots_source": "llm",
+        "slots": {
+          "relation": "pere",
+          "age": null,
+          "interests": [
+            "fishing"
+          ],
+          "occasion": "none",
+          "budget_eur": null,
+          "mode": "gift",
+          "constraints": []
+        },
+        "ontology": {
+          "concepts": [
+            "peche"
+          ],
+          "keywords_inc": [
+            "fishing",
+            "fishing rod",
+            "fishing reel",
+            "tackle",
+            "angler gift",
+            "fly fishing",
+            "lightweight",
+            "ergonomic"
+          ],
+          "keywords_exc": [
+            "toy",
+            "child",
+            "costume",
+            "poster"
+          ],
+          "category_ids": [
+            "1492",
+            "179985"
+          ],
+          "policy": {
+            "persona": null,
+            "persona_key": null,
+            "occasion": null
+          }
+        },
+        "search_terms": [
+          "fishing",
+          "fishing rod",
+          "fishing reel",
+          "tackle",
+          "angler gift",
+          "fly fishing",
+          "lightweight",
+          "ergonomic",
+          "gift",
+          "ideas",
+          "for",
+          "my"
+        ],
+        "budget": {
+          "min": null,
+          "max": null
+        },
+        "cache": {
+          "concepts": {
+            "peche": 0
+          },
+          "items_loaded": 0
+        },
+        "ebay_calls": [
+          {
+            "offset": 0,
+            "limit": 20,
+            "category_id": "1492",
+            "count": 20
+          }
+        ],
+        "products": [
+          {
+            "asin": "v1|396884488404|0",
+            "title": "Telescopic Fishing Rod and Spinning or Spinning Fishing Reel Combination",
+            "price": 49.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|235455966154|0",
+            "title": "Telescopic Carbon Fiber Fishing Rod Pole Reel Combo Sea Saltwater Freshwater",
+            "price": 35.75,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|354074541432|0",
+            "title": "Carbon Fiber Telescopic Fishing Rod Pole Reel Combo Sea Saltwater Freshwater",
+            "price": 32.9,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|364881573138|0",
+            "title": "Telescopic Fishing Rod Pole Reel Combo Set Carbon Fiber Sea Saltwater Freshwater",
+            "price": 37.75,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|385648019123|0",
+            "title": "Lixada Fishing Rod Reel Combo Full Kit With 2PCS 2.1m Telescopic Fishing Rods",
+            "price": 30.74,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|354065268042|623425580970",
+            "title": "Telescopic Fishing Rod and Reel Combo Full Kit Carbon Fiber Rod Pole W/Line&Bag",
+            "price": 35.97,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|335965558960|0",
+            "title": "Reel and Fishing Rod Combo,5-Foot 6-Inch 2-Piece Fishing Pole",
+            "price": 14.86,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|365727417058|0",
+            "title": "6’6” Fusion Fishing Rod and Reel Spincast Combo",
+            "price": 17.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|177129134630|0",
+            "title": "Spinning Fishing Rod and Reel Combo, Blue,Full Metal Gear",
+            "price": 13.9,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|396885705052|0",
+            "title": "Wayfarer Spinning Fishing Rod and Reel Combo, 5-Foot 6-Inch 2-Piece Fishing Rod,",
+            "price": 10.08,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|167652275366|0",
+            "title": "Carbon Fiber Telescopic Fishing Rod Pole Reel Combo Sea Saltwater Freshwater",
+            "price": 26.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|236226238297|0",
+            "title": "Carbon Fiber Telescopic Fishing Rod Pole Reel Combo Sea Saltwater Freshwater NEW",
+            "price": 26.3,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|136166479236|0",
+            "title": "Fishing Pole Set Full Kits With Telescopic Fishing Rod Spinning Reel Baits Hooks",
+            "price": 26.59,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|186808438588|694860241443",
+            "title": "Maxcatch Saltwater Fly Fishing Rod and Reel Combo 9FT 8-10WT Complete Outfit",
+            "price": 169.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|286689345379|0",
+            "title": "**NEW** PENN 7' Spinfisher VI Fishing Rod and 4500 Spinning Reel Combo",
+            "price": 189.95,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|405926830006|0",
+            "title": "Carbon Fiber Telescopic Fishing Rod Pole Reel Combo Sea Saltwater Freshwater US",
+            "price": 30.89,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|197675432707|0",
+            "title": "PENN Pursuit IV Combo, 8' Medium Heavy Fishing Rod 5000 Size Reel FREE DELIVERY",
+            "price": 65.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|375936914911|644777645569",
+            "title": "Mini Portable Pocket Fish Pen Shape Aluminum Alloy Fishing Rod Pole Reel NEW",
+            "price": 11.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|405927112130|0",
+            "title": "2.1m Telescopic Carbon Fiber Fishing Rod Pole Reel Combo Sea Saltwater Freshwate",
+            "price": 30.59,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|375531057853|644460028585",
+            "title": "Telescopic Fishing Rod Spinning Pole Reel Combo Full Kit & Lures 100M Line Bag",
+            "price": 37.99,
+            "source": "browse_api"
+          }
+        ],
+        "scoring": [
+          {
+            "asin": "v1|396884488404|0",
+            "title": "Telescopic Fishing Rod and Spinning or Spinning Fishing Reel Combination",
+            "score": 1.85,
+            "price": 49.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": true
+          },
+          {
+            "asin": "v1|235455966154|0",
+            "title": "Telescopic Carbon Fiber Fishing Rod Pole Reel Combo Sea Saltwater Freshwater",
+            "score": 1.85,
+            "price": 35.75,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": true
+          },
+          {
+            "asin": "v1|354074541432|0",
+            "title": "Carbon Fiber Telescopic Fishing Rod Pole Reel Combo Sea Saltwater Freshwater",
+            "score": 1.85,
+            "price": 32.9,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|364881573138|0",
+            "title": "Telescopic Fishing Rod Pole Reel Combo Set Carbon Fiber Sea Saltwater Freshwater",
+            "score": 1.85,
+            "price": 37.75,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|385648019123|0",
+            "title": "Lixada Fishing Rod Reel Combo Full Kit With 2PCS 2.1m Telescopic Fishing Rods",
+            "score": 1.85,
+            "price": 30.74,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|354065268042|623425580970",
+            "title": "Telescopic Fishing Rod and Reel Combo Full Kit Carbon Fiber Rod Pole W/Line&Bag",
+            "score": 1.85,
+            "price": 35.97,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|335965558960|0",
+            "title": "Reel and Fishing Rod Combo,5-Foot 6-Inch 2-Piece Fishing Pole",
+            "score": 1.85,
+            "price": 14.86,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|365727417058|0",
+            "title": "6’6” Fusion Fishing Rod and Reel Spincast Combo",
+            "score": 1.85,
+            "price": 17.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|177129134630|0",
+            "title": "Spinning Fishing Rod and Reel Combo, Blue,Full Metal Gear",
+            "score": 1.85,
+            "price": 13.9,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|396885705052|0",
+            "title": "Wayfarer Spinning Fishing Rod and Reel Combo, 5-Foot 6-Inch 2-Piece Fishing Rod,",
+            "score": 1.85,
+            "price": 10.08,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|167652275366|0",
+            "title": "Carbon Fiber Telescopic Fishing Rod Pole Reel Combo Sea Saltwater Freshwater",
+            "score": 1.85,
+            "price": 26.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|236226238297|0",
+            "title": "Carbon Fiber Telescopic Fishing Rod Pole Reel Combo Sea Saltwater Freshwater NEW",
+            "score": 1.85,
+            "price": 26.3,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|136166479236|0",
+            "title": "Fishing Pole Set Full Kits With Telescopic Fishing Rod Spinning Reel Baits Hooks",
+            "score": 1.85,
+            "price": 26.59,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|186808438588|694860241443",
+            "title": "Maxcatch Saltwater Fly Fishing Rod and Reel Combo 9FT 8-10WT Complete Outfit",
+            "score": 1.85,
+            "price": 169.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|286689345379|0",
+            "title": "**NEW** PENN 7' Spinfisher VI Fishing Rod and 4500 Spinning Reel Combo",
+            "score": 1.85,
+            "price": 189.95,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|405926830006|0",
+            "title": "Carbon Fiber Telescopic Fishing Rod Pole Reel Combo Sea Saltwater Freshwater US",
+            "score": 1.85,
+            "price": 30.89,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|197675432707|0",
+            "title": "PENN Pursuit IV Combo, 8' Medium Heavy Fishing Rod 5000 Size Reel FREE DELIVERY",
+            "score": 1.85,
+            "price": 65.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|375936914911|644777645569",
+            "title": "Mini Portable Pocket Fish Pen Shape Aluminum Alloy Fishing Rod Pole Reel NEW",
+            "score": 1.85,
+            "price": 11.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": true
+          },
+          {
+            "asin": "v1|405927112130|0",
+            "title": "2.1m Telescopic Carbon Fiber Fishing Rod Pole Reel Combo Sea Saltwater Freshwate",
+            "score": 1.85,
+            "price": 30.59,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|375531057853|644460028585",
+            "title": "Telescopic Fishing Rod Spinning Pole Reel Combo Full Kit & Lures 100M Line Bag",
+            "score": 1.85,
+            "price": 37.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          }
+        ],
+        "timings": {
+          "llm_ms": 2855.16,
+          "ebay_ms": 2852.68,
+          "total_ms": 5735.55
+        }
+      }
+    }
+  },
+  "suggestions_luxury_watch": {
+    "status": 200,
+    "body": {
+      "query": "cadeau montre luxe pour mon mari",
+      "mode": "gift",
+      "items": [
+        {
+          "product": {
+            "asin": "v1|226982786229|0",
+            "title": "42m Skeleton Automatic Waterproof Luxury Business Automatic Mechanical Watch",
+            "url": "https://www.ebay.com/itm/226982786229?_skw=luxury+watch+automatic+watch+mechanical+watch&hash=item34d93a74b5:g:XqYAAeSwIqRozYGs&amdata=enc%3AAQAKAAABEPeG5RIuIyokJHJy903%2F5Ua4sRE0Rkzmka49VqAflixP%2FSg%2BhTjBmHJe6psx0JmFXDMlJIUY4ZcFY9OErXOa3VdkDk8LnMKeRgH%2BZMiNPbWwMy%2FPhuNyh3eB5MT6SI8aA3wh5bIv6%2BNI9biS90XcC3W9WFvVjQ%2F4JESzaM8cb9zZPURWVorNd4vX3iMDH1dw62vNRRMq6UQtG33J2ISmNjIK5YiF96FBm2pYDC4W1oULSmBhhm%2FDbkxNdZbZamQ4gekCAQve0eY3ujg2Gt3u9lt0l6jomFvMYQSm0s1exa7vb5PSNEjJ3QlG1jWdQGxA%2BZa0t6v4l8OTVF5anaLXx%2BLJyFyErsXvfYk32N1Aen5m",
+            "price": 36.0,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/XqYAAeSwIqRozYGs/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "Wristwatches",
+              "Jewelry & Watches",
+              "Watches, Parts & Accessories",
+              "Watches"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "CN",
+            "brand": null
+          },
+          "reason": "Bonne option pour autre.",
+          "score": 1.15,
+          "bullets": [
+            "36.00 USD"
+          ],
+          "badges": []
+        },
+        {
+          "product": {
+            "asin": "v1|203871761321|0",
+            "title": "Mens Silver Double Flywheel Skeleton Automatic Mechanical Watch Blue Leather",
+            "url": "https://www.ebay.com/itm/203871761321?_skw=luxury+watch+automatic+watch+mechanical+watch&hash=item2f77b433a9:g:Q6AAAOSwq0FiMhmy&amdata=enc%3AAQAKAAABEPeG5RIuIyokJHJy903%2F5Ubee4b5HaOn%2FdE4eIuqFeoEWzo45IsP9LBuWD17Ml9kZuOPnnWnw3Qyz9D2X9wgqi2tSfbLNAPIpHtZBnrHk%2FxvadGXRGtZO8dWoS3KrRxteskbz4OoXrH%2BgAQDxI%2BSf1stCkS9lf2oVnbQvP3DU3%2BQJ3TEL0NlyWjKkbLLnWdBExJ4Sl65JHHBg0nwDG9aXIolPPNGZXaBcsUoCMnroluBmrmhfgGqcEE85zazkAxyuTYwHzB2pU%2FtCuOzwFSmzGhirht9OL6Nd6xD9iyMkyXVpsIne4RJI2Tgsc%2BtqoR78xK3ouq7NB5sf4jMEoMyb03aXo35O8Bv%2BdP%2BK4tPSbsM",
+            "price": 158.95,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/Q6AAAOSwq0FiMhmy/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "Wristwatches",
+              "Jewelry & Watches",
+              "Watches, Parts & Accessories",
+              "Watches"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "CN",
+            "brand": null
+          },
+          "reason": "Bonne option pour autre.",
+          "score": 1.15,
+          "bullets": [
+            "158.95 USD"
+          ],
+          "badges": []
+        },
+        {
+          "product": {
+            "asin": "v1|396969357261|665427274247",
+            "title": "Men's Luxury Tourbillon Automatic Mechanical Watch Skeleton Dial Waterproof",
+            "url": "https://www.ebay.com/itm/396969357261?_skw=luxury+watch+automatic+watch+mechanical+watch&hash=item5c6d37afcd:g:k7gAAeSwse9oodeE&amdata=enc%3AAQAKAAABEPeG5RIuIyokJHJy903%2F5UaO3vdej5B8NhtSAUjPVBf8lpajSKdJl9bxwk2eRWJuvSvw6V%2BniA5dmGyQH6Pxz%2F8DVGmgLe9mqzDwQjIxV5N6jr36b7tQDpOIZrIfQybx%2Fra9h2zNrOdTl%2BRhL18fhxrCl8JQJbJeR%2B5cxit%2FnDjz0IeNkrA51PRm9F16gIKZ6%2BXksAjLP4qqiB3U1xW0RzayDdaTVArR72FHvoo%2FavcbBtC4L07pxi3JFgF8vh8cIAYZpNtHRZIFMqdu8G%2BABT14z%2FoK1cefEljRqtdcTSg8147mPl59JaSwimjiGJLJM3eRNB8QsG3zFn%2Bt4X%2BeQBfHupkrx9Q6o%2BTxpvvMWarB",
+            "price": 69.99,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/k7gAAeSwse9oodeE/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "Wristwatches",
+              "Jewelry & Watches",
+              "Watches, Parts & Accessories",
+              "Watches"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "CN",
+            "brand": null
+          },
+          "reason": "Bonne option pour autre.",
+          "score": 1.15,
+          "bullets": [
+            "69.99 USD"
+          ],
+          "badges": []
+        }
+      ],
+      "gift_notes": "Pensez a ajouter un emballage cadeau et un mot personnalise.",
+      "note": null,
+      "timings_ms": {
+        "llm_ms": 3048.17,
+        "ebay_ms": 5517.29,
+        "total_ms": 8591.34
+      },
+      "debug": {
+        "request": {
+          "query": "cadeau montre luxe pour mon mari",
+          "language": "fr",
+          "mode": "gift",
+          "page_size": 3,
+          "force_slots": null
+        },
+        "platform": "ebay",
+        "llm": {
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "temperature": 0.1,
+          "duration_ms": 3048.17,
+          "retries": 1,
+          "source": "llm"
+        },
+        "slots_source": "llm",
+        "slots": {
+          "relation": "autre",
+          "age": null,
+          "interests": [],
+          "occasion": "none",
+          "budget_eur": null,
+          "mode": "gift",
+          "constraints": []
+        },
+        "ontology": {
+          "concepts": [
+            "montre_luxe"
+          ],
+          "keywords_inc": [
+            "luxury watch",
+            "automatic watch",
+            "mechanical watch",
+            "chronograph",
+            "swiss watch",
+            "horology",
+            "timepiece"
+          ],
+          "keywords_exc": [
+            "replica",
+            "fake",
+            "toy",
+            "kids"
+          ],
+          "category_ids": [
+            "31387",
+            "281"
+          ],
+          "policy": {
+            "persona": null,
+            "persona_key": null,
+            "occasion": null
+          }
+        },
+        "search_terms": [
+          "luxury watch",
+          "automatic watch",
+          "mechanical watch",
+          "chronograph",
+          "swiss watch",
+          "horology",
+          "timepiece",
+          "cadeau",
+          "montre",
+          "luxe",
+          "mari"
+        ],
+        "budget": {
+          "min": null,
+          "max": null
+        },
+        "cache": {
+          "concepts": {
+            "montre_luxe": 0
+          },
+          "items_loaded": 0
+        },
+        "ebay_calls": [
+          {
+            "offset": 0,
+            "limit": 20,
+            "category_id": "31387",
+            "count": 20
+          }
+        ],
+        "products": [
+          {
+            "asin": "v1|226982786229|0",
+            "title": "42m Skeleton Automatic Waterproof Luxury Business Automatic Mechanical Watch",
+            "price": 36.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|203871761321|0",
+            "title": "Mens Silver Double Flywheel Skeleton Automatic Mechanical Watch Blue Leather",
+            "price": 158.95,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|396969357261|665427274247",
+            "title": "Men's Luxury Tourbillon Automatic Mechanical Watch Skeleton Dial Waterproof",
+            "price": 69.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|184324323527|0",
+            "title": "Luxury Men's Automatic Mechanical Wrist Watch Leather Strap Retro Skeleton Dial",
+            "price": 18.48,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|114851225525|0",
+            "title": "Men's Luxury Watch Waterproof Stainless Steel Automatic Mechanical Wristwatch US",
+            "price": 19.98,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|313548879157|0",
+            "title": "Luxury Retro Men's Automatic Mechanical Wrist Watch Roman Numeral Leather Strap",
+            "price": 15.98,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|267388409113|0",
+            "title": "Luxury Men's Stainless Steel Gold Tone Skeleton Automatic Mechanical Wrist Watch",
+            "price": 15.89,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|404319864681|0",
+            "title": "Luxury Men's Stainless Steel Automatic Mechanical Wrist Watch Gold Tone Skeleton",
+            "price": 25.98,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|182347888372|0",
+            "title": "Men's Casual Skeleton Automatic Mechanical With Date Leather Band Wrist Watch",
+            "price": 22.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|226945159170|0",
+            "title": "Luxury Men's Stainless Steel Gold Tone Skeleton Automatic Mechanical Wrist Watch",
+            "price": 15.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|172213071073|0",
+            "title": "Men's Luxury Gold Tone Stainless Steel Skeleton Automatic Mechanical Wrist Watch",
+            "price": 22.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|297631301898|0",
+            "title": "luxury Pilot/Aviator Mens Automatic Mechanical Watch Alloy  Self-winding Gift",
+            "price": 49.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|235854059887|536257930900",
+            "title": "OLEVS Men Automatic Mechanical Luxury Stainless Steel Luminous Waterproof Watch",
+            "price": 67.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|285498842456|587444607510",
+            "title": "Luobin Automatic Men's Luxury Mechanical Watch 3 Bar Hour Date Month Multi Dials",
+            "price": 149.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|306163836084|605657411969",
+            "title": "Men's Automatic Mechanical Watches Miyota Movement Sapphire Glass 50M Waterproof",
+            "price": 129.59,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|127375056753|0",
+            "title": "Men’s Luxury Automatic Mechanical Tourbillon Watch 3ATM Waterproof Skeleton",
+            "price": 89.87,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|172241797813|471063997947",
+            "title": "Men Luxury Stainless Steel Automatic Mechanical Wrist Watch Father's Day Gift",
+            "price": 22.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|134739793633|0",
+            "title": "Luxury Men's Automatic Mechanical Wrist Watch Leather Strap Retro Skeleton Dial",
+            "price": 20.61,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|236340202979|0",
+            "title": "Men’s Mechanical Skeleton Watch Men Octagon Design Automatic Luminous Waterproof",
+            "price": 49.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|396780646975|665251197715",
+            "title": "Luxury Men Automatic Mechanical Watch Classic Business Wristwatch Skeleton Dial",
+            "price": 46.99,
+            "source": "browse_api"
+          }
+        ],
+        "scoring": [
+          {
+            "asin": "v1|226982786229|0",
+            "title": "42m Skeleton Automatic Waterproof Luxury Business Automatic Mechanical Watch",
+            "score": 1.15,
+            "price": 36.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": true
+          },
+          {
+            "asin": "v1|203871761321|0",
+            "title": "Mens Silver Double Flywheel Skeleton Automatic Mechanical Watch Blue Leather",
+            "score": 1.15,
+            "price": 158.95,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": true
+          },
+          {
+            "asin": "v1|396969357261|665427274247",
+            "title": "Men's Luxury Tourbillon Automatic Mechanical Watch Skeleton Dial Waterproof",
+            "score": 1.15,
+            "price": 69.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": true
+          },
+          {
+            "asin": "v1|184324323527|0",
+            "title": "Luxury Men's Automatic Mechanical Wrist Watch Leather Strap Retro Skeleton Dial",
+            "score": 1.15,
+            "price": 18.48,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|114851225525|0",
+            "title": "Men's Luxury Watch Waterproof Stainless Steel Automatic Mechanical Wristwatch US",
+            "score": 1.15,
+            "price": 19.98,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|313548879157|0",
+            "title": "Luxury Retro Men's Automatic Mechanical Wrist Watch Roman Numeral Leather Strap",
+            "score": 1.15,
+            "price": 15.98,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|267388409113|0",
+            "title": "Luxury Men's Stainless Steel Gold Tone Skeleton Automatic Mechanical Wrist Watch",
+            "score": 1.15,
+            "price": 15.89,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|404319864681|0",
+            "title": "Luxury Men's Stainless Steel Automatic Mechanical Wrist Watch Gold Tone Skeleton",
+            "score": 1.15,
+            "price": 25.98,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|182347888372|0",
+            "title": "Men's Casual Skeleton Automatic Mechanical With Date Leather Band Wrist Watch",
+            "score": 1.15,
+            "price": 22.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|226945159170|0",
+            "title": "Luxury Men's Stainless Steel Gold Tone Skeleton Automatic Mechanical Wrist Watch",
+            "score": 1.15,
+            "price": 15.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|172213071073|0",
+            "title": "Men's Luxury Gold Tone Stainless Steel Skeleton Automatic Mechanical Wrist Watch",
+            "score": 1.15,
+            "price": 22.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|297631301898|0",
+            "title": "luxury Pilot/Aviator Mens Automatic Mechanical Watch Alloy  Self-winding Gift",
+            "score": 1.15,
+            "price": 49.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|235854059887|536257930900",
+            "title": "OLEVS Men Automatic Mechanical Luxury Stainless Steel Luminous Waterproof Watch",
+            "score": 1.15,
+            "price": 67.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|285498842456|587444607510",
+            "title": "Luobin Automatic Men's Luxury Mechanical Watch 3 Bar Hour Date Month Multi Dials",
+            "score": 1.15,
+            "price": 149.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|306163836084|605657411969",
+            "title": "Men's Automatic Mechanical Watches Miyota Movement Sapphire Glass 50M Waterproof",
+            "score": 1.15,
+            "price": 129.59,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|127375056753|0",
+            "title": "Men’s Luxury Automatic Mechanical Tourbillon Watch 3ATM Waterproof Skeleton",
+            "score": 1.15,
+            "price": 89.87,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|172241797813|471063997947",
+            "title": "Men Luxury Stainless Steel Automatic Mechanical Wrist Watch Father's Day Gift",
+            "score": 1.15,
+            "price": 22.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|134739793633|0",
+            "title": "Luxury Men's Automatic Mechanical Wrist Watch Leather Strap Retro Skeleton Dial",
+            "score": 1.15,
+            "price": 20.61,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|236340202979|0",
+            "title": "Men’s Mechanical Skeleton Watch Men Octagon Design Automatic Luminous Waterproof",
+            "score": 1.15,
+            "price": 49.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|396780646975|665251197715",
+            "title": "Luxury Men Automatic Mechanical Watch Classic Business Wristwatch Skeleton Dial",
+            "score": 1.15,
+            "price": 46.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          }
+        ],
+        "timings": {
+          "llm_ms": 3048.17,
+          "ebay_ms": 5517.29,
+          "total_ms": 8591.34
+        }
+      }
+    }
+  },
+  "suggestions_photography": {
+    "status": 200,
+    "body": {
+      "query": "gift for someone who loves photography and travel",
+      "mode": "gift",
+      "items": [
+        {
+          "product": {
+            "asin": "v1|335088325447|0",
+            "title": "Sony a7 IV Mirrorless Full Frame Camera + 28-70mm Lens Kit + Photography Bundle",
+            "url": "https://www.ebay.com/itm/335088325447?_skw=camera+photography+mirrorless&hash=item4e04d21347:g:8scAAeSw7QRo0r2t&amdata=enc%3AAQAKAAABAPeG5RIuIyokJHJy903%2F5UaYg3iACqtXNNXCEw5Je4q0Stakg8Vfq9FlMsRiFopS2AMioJuyInxHijQRyl7WkJPF%2F6AZDrXOxwXhdHiVeSlXk2tlLsZRZwxILYJzJ8TQmF%2F9M2%2FhjjKX796oQTkwR%2Bie16TaOHeUVvrAa7OIz2CoLz2DZau6c08NjpBDrvuyMVwz%2BEkzphcngrpq6nE%2BlRyzzHIfLtRZWXRv%2F4rlPcbJx8N2jDvXa%2FhkUGkHxl2vyWNu400YHecwZwkTU9sUlxSGRPBejLOp7Kf5otIzdHKdb9ipayFHDsHfFEZenKG9TyzoUac928qzfV%2FVNwUGEHY%3D",
+            "price": 2398.0,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/8scAAeSw7QRo0r2t/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "Digital Cameras",
+              "Cameras & Photo"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "US",
+            "brand": null
+          },
+          "reason": "Idee pour autre fan de photography, travel.",
+          "score": 1.85,
+          "bullets": [
+            "2398.00 USD"
+          ],
+          "badges": []
+        },
+        {
+          "product": {
+            "asin": "v1|286826842082|0",
+            "title": "4K 48MP Mirrorless Camera 16X Zoom 32GB For Photography",
+            "url": "https://www.ebay.com/itm/286826842082?_skw=camera+photography+mirrorless&hash=item42c83647e2:g:czwAAeSwHe5oy7tc",
+            "price": 108.05,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/czwAAeSwHe5oy7tc/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "Digital Cameras",
+              "Cameras & Photo"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "CN",
+            "brand": null
+          },
+          "reason": "Idee pour autre fan de photography, travel.",
+          "score": 1.85,
+          "bullets": [
+            "108.05 USD"
+          ],
+          "badges": []
+        },
+        {
+          "product": {
+            "asin": "v1|365879272263|635654031279",
+            "title": "Mirrorless Camera 4K HD 64MP Vlog Photography 180 Degree Flip Screen 16X Digital",
+            "url": "https://www.ebay.com/itm/365879272263?_skw=camera+photography+mirrorless&hash=item55301aa347:g:GjQAAeSwCYto0nM0",
+            "price": 76.99,
+            "currency": "USD",
+            "image": "https://i.ebayimg.com/images/g/GjQAAeSwCYto0nM0/s-l225.jpg",
+            "rating": null,
+            "reviews_count": null,
+            "availability": null,
+            "is_prime": null,
+            "free_returns": null,
+            "weight_kg": null,
+            "categories": [
+              "Digital Cameras",
+              "Cameras & Photo"
+            ],
+            "browse_node_ids": [],
+            "features": [],
+            "marketplace": "CN",
+            "brand": null
+          },
+          "reason": "Idee pour autre fan de photography, travel.",
+          "score": 1.85,
+          "bullets": [
+            "76.99 USD"
+          ],
+          "badges": []
+        }
+      ],
+      "gift_notes": "Pensez a ajouter un emballage cadeau et un mot personnalise.",
+      "note": null,
+      "timings_ms": {
+        "llm_ms": 3056.07,
+        "ebay_ms": 2470.05,
+        "total_ms": 5555.48
+      },
+      "debug": {
+        "request": {
+          "query": "gift for someone who loves photography and travel",
+          "language": "fr",
+          "mode": "gift",
+          "page_size": 3,
+          "force_slots": null
+        },
+        "platform": "ebay",
+        "llm": {
+          "provider": "openai",
+          "model": "gpt-4o-mini",
+          "temperature": 0.1,
+          "duration_ms": 3056.07,
+          "retries": 1,
+          "source": "llm"
+        },
+        "slots_source": "llm",
+        "slots": {
+          "relation": "autre",
+          "age": null,
+          "interests": [
+            "photography",
+            "travel"
+          ],
+          "occasion": "none",
+          "budget_eur": null,
+          "mode": "gift",
+          "constraints": []
+        },
+        "ontology": {
+          "concepts": [
+            "photographie_voyage"
+          ],
+          "keywords_inc": [
+            "camera",
+            "photography",
+            "mirrorless",
+            "dslr",
+            "travel camera",
+            "camera bundle",
+            "travel tripod",
+            "camera backpack"
+          ],
+          "keywords_exc": [
+            "toy",
+            "instant film",
+            "poster"
+          ],
+          "category_ids": [
+            "31388",
+            "625"
+          ],
+          "policy": {
+            "persona": null,
+            "persona_key": null,
+            "occasion": null
+          }
+        },
+        "search_terms": [
+          "camera",
+          "photography",
+          "mirrorless",
+          "dslr",
+          "travel camera",
+          "camera bundle",
+          "travel tripod",
+          "camera backpack",
+          "gift",
+          "for",
+          "someone",
+          "who"
+        ],
+        "budget": {
+          "min": null,
+          "max": null
+        },
+        "cache": {
+          "concepts": {
+            "photographie_voyage": 0
+          },
+          "items_loaded": 0
+        },
+        "ebay_calls": [
+          {
+            "offset": 0,
+            "limit": 20,
+            "category_id": "31388",
+            "count": 20
+          }
+        ],
+        "products": [
+          {
+            "asin": "v1|335088325447|0",
+            "title": "Sony a7 IV Mirrorless Full Frame Camera + 28-70mm Lens Kit + Photography Bundle",
+            "price": 2398.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|286826842082|0",
+            "title": "4K 48MP Mirrorless Camera 16X Zoom 32GB For Photography",
+            "price": 108.05,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|365879272263|635654031279",
+            "title": "Mirrorless Camera 4K HD 64MP Vlog Photography 180 Degree Flip Screen 16X Digital",
+            "price": 76.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|326389813450|0",
+            "title": "Sony a7 IV Mirrorless Full Frame Camera + 28-70mm Lens Kit + Photography Bundle",
+            "price": 2398.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|406090729785|0",
+            "title": "Digital Camera with WiFi, 4K 5K 64MP Photography Camera Kit for YouTube, Fron...",
+            "price": 161.24,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|127359445006|0",
+            "title": "Canon EOS M100 Mirrorless Camera + 15-45mm Camera Photography",
+            "price": 831.1,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|376419594687|0",
+            "title": "Saneen Digital Camera for Photography, 4K 64MP WiFi Touch Screen Vlogging Camera",
+            "price": 80.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|197447678023|0",
+            "title": "Leica SL3 Mirrorless Digital Camera + 64GB Memory Card + Photography Software +",
+            "price": 7654.95,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|156935970046|0",
+            "title": "Canon m50 mark ii ultimate photography bundle",
+            "price": 1000.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|236252747245|0",
+            "title": "Digital Camera with WiFi, 4K 5K 64MP Photography Camera Kit for YouTube, Fron...",
+            "price": 255.72,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|127359256945|0",
+            "title": "David Busch's Sony Alpha a6400/ILCE-6400 Camera Guide to Digital Photography~NEW",
+            "price": 35.95,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|397026446222|0",
+            "title": "NIKON Z30 CAMERA BUNDLE, MIRRORLESS, 28mm LENS, FLASH, 128GB SD CARD & MORE",
+            "price": 598.99,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|187585174202|0",
+            "title": "[S/C 857] Sony Alpha a6000 Mirrorless 24.3MP Camera Double Lenses Kit B750",
+            "price": 555.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|357346254219|0",
+            "title": "Sony Alpha a6000 24.3MP Digital Mirrorless Camera w/16-50mm Lens - Black",
+            "price": 429.98,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|286659156481|0",
+            "title": "Canon M6 Mark II Bundle (Perfect Content Creator Starter Kit) ",
+            "price": 969.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|397045954977|0",
+            "title": "Digital Camera 4K 48MP 16X Video Camera 32GB TF for Vlogging Photography Camera",
+            "price": 77.29,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|388186127137|0",
+            "title": "FUJIFILM X-E2 Mirrorless Camera with Lens Set Great for Photography 7370MT",
+            "price": 1787.49,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|127351872993|0",
+            "title": "David Busch's CANON EOS RP Camera Guide to Digital Photography Book~496 pgs~NEW",
+            "price": 35.95,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|267407391658|0",
+            "title": "Sony Alpha A6000 (Kit with 16-50mm Zoom) Silver [Mint] from JP #C1103",
+            "price": 485.0,
+            "source": "browse_api"
+          },
+          {
+            "asin": "v1|406099453192|0",
+            "title": "Digital Camera with WiFi, 4K 5K 64MP Photography Camera Kit for YouTube, Fron...",
+            "price": 163.83,
+            "source": "browse_api"
+          }
+        ],
+        "scoring": [
+          {
+            "asin": "v1|335088325447|0",
+            "title": "Sony a7 IV Mirrorless Full Frame Camera + 28-70mm Lens Kit + Photography Bundle",
+            "score": 1.85,
+            "price": 2398.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": true
+          },
+          {
+            "asin": "v1|286826842082|0",
+            "title": "4K 48MP Mirrorless Camera 16X Zoom 32GB For Photography",
+            "score": 1.85,
+            "price": 108.05,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": true
+          },
+          {
+            "asin": "v1|365879272263|635654031279",
+            "title": "Mirrorless Camera 4K HD 64MP Vlog Photography 180 Degree Flip Screen 16X Digital",
+            "score": 1.85,
+            "price": 76.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": true
+          },
+          {
+            "asin": "v1|326389813450|0",
+            "title": "Sony a7 IV Mirrorless Full Frame Camera + 28-70mm Lens Kit + Photography Bundle",
+            "score": 1.85,
+            "price": 2398.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|406090729785|0",
+            "title": "Digital Camera with WiFi, 4K 5K 64MP Photography Camera Kit for YouTube, Fron...",
+            "score": 1.85,
+            "price": 161.24,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|127359445006|0",
+            "title": "Canon EOS M100 Mirrorless Camera + 15-45mm Camera Photography",
+            "score": 1.85,
+            "price": 831.1,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|376419594687|0",
+            "title": "Saneen Digital Camera for Photography, 4K 64MP WiFi Touch Screen Vlogging Camera",
+            "score": 1.85,
+            "price": 80.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|197447678023|0",
+            "title": "Leica SL3 Mirrorless Digital Camera + 64GB Memory Card + Photography Software +",
+            "score": 1.85,
+            "price": 7654.95,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|156935970046|0",
+            "title": "Canon m50 mark ii ultimate photography bundle",
+            "score": 1.85,
+            "price": 1000.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|236252747245|0",
+            "title": "Digital Camera with WiFi, 4K 5K 64MP Photography Camera Kit for YouTube, Fron...",
+            "score": 1.85,
+            "price": 255.72,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|127359256945|0",
+            "title": "David Busch's Sony Alpha a6400/ILCE-6400 Camera Guide to Digital Photography~NEW",
+            "score": 1.85,
+            "price": 35.95,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|397026446222|0",
+            "title": "NIKON Z30 CAMERA BUNDLE, MIRRORLESS, 28mm LENS, FLASH, 128GB SD CARD & MORE",
+            "score": 0.625,
+            "price": 598.99,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|187585174202|0",
+            "title": "[S/C 857] Sony Alpha a6000 Mirrorless 24.3MP Camera Double Lenses Kit B750",
+            "score": 0.625,
+            "price": 555.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|357346254219|0",
+            "title": "Sony Alpha a6000 24.3MP Digital Mirrorless Camera w/16-50mm Lens - Black",
+            "score": 0.625,
+            "price": 429.98,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|286659156481|0",
+            "title": "Canon M6 Mark II Bundle (Perfect Content Creator Starter Kit) ",
+            "score": 0.625,
+            "price": 969.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|397045954977|0",
+            "title": "Digital Camera 4K 48MP 16X Video Camera 32GB TF for Vlogging Photography Camera",
+            "score": 1.85,
+            "price": 77.29,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|388186127137|0",
+            "title": "FUJIFILM X-E2 Mirrorless Camera with Lens Set Great for Photography 7370MT",
+            "score": 1.85,
+            "price": 1787.49,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|127351872993|0",
+            "title": "David Busch's CANON EOS RP Camera Guide to Digital Photography Book~496 pgs~NEW",
+            "score": 1.85,
+            "price": 35.95,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|267407391658|0",
+            "title": "Sony Alpha A6000 (Kit with 16-50mm Zoom) Silver [Mint] from JP #C1103",
+            "score": 0.625,
+            "price": 485.0,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          },
+          {
+            "asin": "v1|406099453192|0",
+            "title": "Digital Camera with WiFi, 4K 5K 64MP Photography Camera Kit for YouTube, Fron...",
+            "score": 1.85,
+            "price": 163.83,
+            "source": "browse_api",
+            "deduped": true,
+            "qualified": true,
+            "diversified": true,
+            "selected": false
+          }
+        ],
+        "timings": {
+          "llm_ms": 3056.07,
+          "ebay_ms": 2470.05,
+          "total_ms": 5555.48
+        }
+      }
+    }
+  }
+}

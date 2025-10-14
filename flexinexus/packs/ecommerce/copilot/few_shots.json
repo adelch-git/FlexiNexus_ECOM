@@ -1,0 +1,118 @@
+[
+  {
+    "input": {
+      "field_name": "product_title",
+      "field_type": "string",
+      "sample_values": ["Wireless Headphones", "Bluetooth Speaker"],
+      "doc_snippet": "The product title or name"
+    },
+    "output": {
+      "concept": "Product.title",
+      "confidence": 0.98,
+      "reasoning": "Field name 'product_title' explicitly indicates product title. Type is string and samples are product names.",
+      "decision": "ACCEPT"
+    }
+  },
+  {
+    "input": {
+      "field_name": "price",
+      "field_type": "number",
+      "sample_values": [29.99, 149.50, 12.00],
+      "doc_snippet": "Product price in USD"
+    },
+    "output": {
+      "concept": "Product.price",
+      "confidence": 0.99,
+      "reasoning": "Field name 'price' is exact match. Numeric type with decimal values typical for prices. Documentation confirms it's product price.",
+      "decision": "ACCEPT"
+    }
+  },
+  {
+    "input": {
+      "field_name": "img",
+      "field_type": "string",
+      "sample_values": ["https://example.com/img1.jpg", "https://example.com/img2.png"],
+      "doc_snippet": null
+    },
+    "output": {
+      "concept": "Product.image",
+      "confidence": 0.92,
+      "reasoning": "Field name 'img' is common abbreviation for image. Type is string and samples are image URLs with typical image extensions.",
+      "decision": "ACCEPT"
+    }
+  },
+  {
+    "input": {
+      "field_name": "qty",
+      "field_type": "integer",
+      "sample_values": [5, 120, 0, 42],
+      "doc_snippet": "Available quantity"
+    },
+    "output": {
+      "concept": "Inventory.quantity",
+      "confidence": 0.95,
+      "reasoning": "Field 'qty' is standard abbreviation for quantity. Integer type and documentation confirm it's inventory quantity.",
+      "decision": "ACCEPT"
+    }
+  },
+  {
+    "input": {
+      "field_name": "value",
+      "field_type": "number",
+      "sample_values": [100, 250, 50],
+      "doc_snippet": null
+    },
+    "output": {
+      "concept": "Product.price",
+      "confidence": 0.65,
+      "reasoning": "Field name 'value' is ambiguous - could be price, rating, or other numeric value. No documentation to clarify.",
+      "decision": "ABSTAIN",
+      "alternatives": [
+        {"concept": "Product.price", "confidence": 0.65},
+        {"concept": "Product.rating", "confidence": 0.40}
+      ]
+    }
+  },
+  {
+    "input": {
+      "field_name": "category",
+      "field_type": "string",
+      "sample_values": ["Electronics", "Home & Garden", "Sports"],
+      "doc_snippet": "Product category name"
+    },
+    "output": {
+      "concept": "Category.name",
+      "confidence": 0.96,
+      "reasoning": "Field name 'category' with string type matches Category.name. Samples are category names. Documentation confirms.",
+      "decision": "ACCEPT"
+    }
+  },
+  {
+    "input": {
+      "field_name": "brand_name",
+      "field_type": "string",
+      "sample_values": ["Nike", "Apple", "Samsung"],
+      "doc_snippet": "Brand or manufacturer name"
+    },
+    "output": {
+      "concept": "Brand.name",
+      "confidence": 0.97,
+      "reasoning": "Field name 'brand_name' explicitly indicates brand. String type with recognizable brand names in samples.",
+      "decision": "ACCEPT"
+    }
+  },
+  {
+    "input": {
+      "field_name": "stars",
+      "field_type": "number",
+      "sample_values": [4.5, 3.8, 5.0, 2.1],
+      "doc_snippet": "Average customer rating"
+    },
+    "output": {
+      "concept": "Product.rating",
+      "confidence": 0.94,
+      "reasoning": "Field 'stars' commonly represents ratings. Numeric type with values in typical rating range (0-5). Documentation confirms customer rating.",
+      "decision": "ACCEPT"
+    }
+  }
+]

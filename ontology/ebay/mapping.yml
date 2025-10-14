@@ -1,4 +1,7 @@
-version: 0.1
+version: "1.0"
 categories:
-  peche: []
-  gastronomie_de_luxe: []
+  fishing: ["/buy/browse/v1/item_summary/search"]
+  luxury_gastronomy: ["/buy/browse/v1/item_summary/search"]
+  luxury_watches: ["/buy/browse/v1/item_summary/search"]
+  photography_travel: ["/buy/browse/v1/item_summary/search"]
+  diy_tools: ["/buy/browse/v1/item_summary/search"]

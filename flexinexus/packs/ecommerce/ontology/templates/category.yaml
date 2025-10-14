@@ -1,0 +1,90 @@
+version: "1.0"
+pack: ecommerce
+concept: Category
+description: "Product category/taxonomy"
+extends: "Core.Classification"
+
+properties:
+  # Identifiers
+  category_id:
+    type: string
+    required: true
+    description: "Category identifier"
+
+  # Category info
+  name:
+    type: string
+    required: true
+    description: "Category name"
+
+  description:
+    type: string
+    required: false
+    description: "Category description"
+
+  # Hierarchy
+  parent_id:
+    type: string
+    required: false
+    description: "Parent category ID"
+    relation: "Category"
+
+  path:
+    type: string
+    required: false
+    description: "Full category path (e.g., 'Electronics > Cameras > DSLR')"
+
+  level:
+    type: integer
+    required: false
+    description: "Hierarchy level (0 = root)"
+    validation:
+      min: 0
+
+  # Display
+  image:
+    type: "Asset.media"
+    required: false
+    description: "Category image"
+
+  position:
+    type: integer
+    required: false
+    description: "Display order"
+
+  # Status
+  active:
+    type: boolean
+    required: false
+    description: "Whether category is active"
+    default: true
+
+  # Counts
+  product_count:
+    type: integer
+    required: false
+    description: "Number of products in category"
+    validation:
+      min: 0
+
+platform_hints:
+  shopify:
+    category_id: "collection.id"
+    name: "collection.title"
+    description: "collection.body_html"
+    product_count: "collection.products_count"
+
+  ebay:
+    category_id: "categoryId"
+    name: "categoryName"
+    path: "categoryTreeNodeAncestors"
+
+  amazon:
+    category_id: "BrowseNodeInfo.BrowseNodes[0].Id"
+    name: "BrowseNodeInfo.BrowseNodes[0].DisplayName"
+
+validators:
+  - name: "name_not_empty"
+    rule: "name.length > 0"
+    severity: "error"
+    message: "Category name cannot be empty"

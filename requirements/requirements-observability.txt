@@ -1,0 +1,31 @@
+# Gift Genie (FlexiNexus) - Observability Requirements
+# =====================================================
+# Monitoring and observability dependencies
+# Install: pip install -r requirements/requirements-core.txt -r requirements/requirements-observability.txt
+
+# Include core requirements
+-r requirements-core.txt
+
+# Monitoring & Observability
+prometheus-client==0.20.0
+opentelemetry-api==1.21.0
+opentelemetry-sdk==1.21.0
+opentelemetry-auto-instrumentation==0.42b0
+opentelemetry-exporter-jaeger-proto-grpc==1.21.0
+opentelemetry-exporter-otlp==1.21.0
+opentelemetry-instrumentation-fastapi==0.42b0
+opentelemetry-instrumentation-httpx==0.42b0
+opentelemetry-instrumentation-psycopg2==0.42b0
+opentelemetry-instrumentation-redis==0.42b0
+opentelemetry-instrumentation-requests==0.42b0
+opentelemetry-exporter-prometheus==0.42b0
+psutil==5.9.6
+
+# Logging & Tracing
+jaeger-client==4.8.0
+python-json-logger==2.0.7
+structlog==23.2.0
+
+# Metrics & Dashboards
+grafana-api==1.0.3
+influxdb-client==1.36.1

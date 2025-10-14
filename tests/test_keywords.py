@@ -2,10 +2,10 @@ import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-BACKEND_DIR = ROOT / "curateur-cadeaux" / "backend"
+BACKEND_DIR = ROOT / "flexinexus"
 sys.path.insert(0, str(BACKEND_DIR))
 
-from app.services.keywords import build_search_keywords  # type: ignore
+from flexinexus.core.services.keywords import build_search_keywords  # type: ignore
 
 
 def test_build_search_keywords_combines_terms_and_filters():

@@ -1,0 +1,1 @@
+"""Metrics stub for e-commerce pack."""

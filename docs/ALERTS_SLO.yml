@@ -1,0 +1,28 @@
+groups:
+  - name: giftgenie-slo
+    rules:
+      - alert: SLOLatencyBurnRateHigh
+        expr: |
+          (sum by(platform) (rate(giftgenie_slo_status{sle="latency"}==0[5m])) > 0)
+        for: 10m
+        labels:
+          severity: page
+        annotations:
+          summary: Latency SLO breached (5m)
+      - alert: SLOCoverageLow
+        expr: |
+          (sum by(platform) (giftgenie_slo_status{sle="coverage"}==0)) > 0
+        for: 15m
+        labels:
+          severity: ticket
+        annotations:
+          summary: Coverage SLO breached
+      - alert: SLOCTRErosion
+        expr: |
+          (sum by(platform) (giftgenie_slo_status{sle="ctr"}==0)) > 0
+        for: 30m
+        labels:
+          severity: ticket
+        annotations:
+          summary: CTR SLO breached
+

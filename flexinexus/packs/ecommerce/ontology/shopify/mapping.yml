@@ -1,0 +1,7 @@
+version: "1.0"
+categories:
+  product: ["/admin/api/2024-01/products.json", "/admin/api/2024-01/products"]
+  order: ["/admin/api/2024-01/orders.json", "/admin/api/2024-01/orders"]
+  customer: ["/admin/api/2024-01/customers.json", "/admin/api/2024-01/customers"]
+  collection: ["/admin/api/2024-01/collections.json", "/admin/api/2024-01/custom_collections.json"]
+  inventory: ["/admin/api/2024-01/inventory_levels.json", "/admin/api/2024-01/inventory_items.json"]

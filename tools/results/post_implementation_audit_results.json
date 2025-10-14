@@ -1,0 +1,51 @@
+{
+  "unused_imports": [
+    {
+      "file": "tests/test_core_engine_real_validation.py",
+      "imports": [
+        "concurrent"
+      ]
+    },
+    {
+      "file": "curateur-cadeaux/backend/app/core/ontology/__init__.py",
+      "imports": [
+        "dynamic_generator",
+        "static_generator",
+        "confidence_router"
+      ]
+    },
+    {
+      "file": "curateur-cadeaux/backend/app/core/ontology/schema_to_onto.py",
+      "imports": [
+        "enum",
+        "pydantic",
+        "asyncio"
+      ]
+    },
+    {
+      "file": "curateur-cadeaux/backend/app/core/knowledge/evolution.py",
+      "imports": [
+        "base"
+      ]
+    }
+  ],
+  "dead_code": [
+    {
+      "file": "app/core/ontology/__init__.py",
+      "issue": "DomainGuidedAnalyzer import may cause circular dependency"
+    }
+  ],
+  "duplications": {
+    "__init__(1 args)": [
+      "app\\core\\intelligence\\integration.py",
+      "app\\core\\ontology\\domain_guided_analyzer.py"
+    ],
+    "get_statistics(1 args)": [
+      "app\\core\\ontology\\schema_to_onto.py",
+      "app\\core\\ontology\\domain_guided_analyzer.py"
+    ]
+  },
+  "mock_usage": [],
+  "temp_files": [],
+  "missing_tests": []
+}

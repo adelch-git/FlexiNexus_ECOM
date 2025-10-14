@@ -1,0 +1,26 @@
+apiVersion: v2
+name: flexinexus
+description: FlexiNexus - AI-Native Universal API Integration Platform
+version: 0.2.0
+appVersion: "0.2.0"
+type: application
+
+keywords:
+  - api
+  - integration
+  - ai
+  - microservices
+  - ontology
+  - universal-engine
+
+home: https://flexinexus.app
+sources:
+  - https://github.com/flexinexus/platform
+
+maintainers:
+  - name: FlexiNexus Team
+    email: team@flexinexus.app
+
+annotations:
+  category: Integration Platform
+  licenses: MIT

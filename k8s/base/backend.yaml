@@ -1,0 +1,130 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flexinexus-backend
+  namespace: flexinexus
+  labels:
+    app.kubernetes.io/name: flexinexus-backend
+    app.kubernetes.io/component: api
+    app.kubernetes.io/part-of: flexinexus-platform
+    app.kubernetes.io/version: "0.2.0"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: flexinexus-backend
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: flexinexus-backend
+        app.kubernetes.io/component: api
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+      containers:
+      - name: backend
+        image: flexinexus:latest
+        ports:
+        - containerPort: 8000
+          name: http
+        env:
+        - name: PORT
+          value: "8000"
+        envFrom:
+        - configMapRef:
+            name: flexinexus-config
+        - secretRef:
+            name: flexinexus-secrets
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        startupProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 10
+        volumeMounts:
+        - name: app-data
+          mountPath: /app/data
+        - name: app-logs
+          mountPath: /app/logs
+        - name: ontology-cache
+          mountPath: /app/ontology
+        - name: generated-cache
+          mountPath: /app/generated
+      volumes:
+      - name: app-data
+        persistentVolumeClaim:
+          claimName: flexinexus-data-pvc
+      - name: app-logs
+        emptyDir: {}
+      - name: ontology-cache
+        configMap:
+          name: ontology-config
+          optional: true
+      - name: generated-cache
+        emptyDir: {}
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: flexinexus-backend-service
+  namespace: flexinexus
+  labels:
+    app.kubernetes.io/name: flexinexus-backend
+    app.kubernetes.io/component: api
+spec:
+  selector:
+    app.kubernetes.io/name: flexinexus-backend
+  ports:
+  - port: 80
+    targetPort: 8000
+    name: http
+  type: ClusterIP
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: flexinexus-data-pvc
+  namespace: flexinexus
+  labels:
+    app.kubernetes.io/name: flexinexus-backend
+    app.kubernetes.io/component: api
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi

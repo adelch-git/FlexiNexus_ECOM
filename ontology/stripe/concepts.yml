@@ -1,0 +1,111 @@
+version: "1.0"
+platform: stripe
+extracted_date: 2025-10-07
+language: en
+
+concepts:
+  payment:
+    include_keywords:
+      - "payment"
+      - "charge"
+      - "transaction"
+      - "purchase"
+      - "checkout"
+      - "pay"
+      - "payment intent"
+      - "payment method"
+      - "card payment"
+      - "bank transfer"
+    exclude_keywords:
+      - "refund"
+      - "dispute"
+      - "chargeback"
+      - "failed"
+      - "canceled"
+    synonyms:
+      - "payment"
+      - "charge"
+      - "transaction"
+      - "purchase"
+      - "checkout"
+    quality_score: 0.95
+
+  customer:
+    include_keywords:
+      - "customer"
+      - "buyer"
+      - "client"
+      - "user"
+      - "account"
+      - "subscriber"
+      - "customer profile"
+      - "customer data"
+    exclude_keywords:
+      - "test"
+      - "deleted"
+      - "archived"
+    synonyms:
+      - "customer"
+      - "client"
+      - "buyer"
+      - "account"
+      - "user"
+    quality_score: 0.92
+
+  invoice:
+    include_keywords:
+      - "invoice"
+      - "bill"
+      - "receipt"
+      - "statement"
+      - "invoice item"
+      - "line item"
+    exclude_keywords:
+      - "draft"
+      - "void"
+      - "uncollectible"
+    synonyms:
+      - "invoice"
+      - "bill"
+      - "receipt"
+      - "statement"
+    quality_score: 0.90
+
+  subscription:
+    include_keywords:
+      - "subscription"
+      - "recurring"
+      - "plan"
+      - "subscription item"
+      - "billing cycle"
+      - "subscription schedule"
+    exclude_keywords:
+      - "canceled"
+      - "incomplete"
+      - "past_due"
+    synonyms:
+      - "subscription"
+      - "recurring payment"
+      - "membership"
+      - "plan"
+    quality_score: 0.93
+
+  product:
+    include_keywords:
+      - "product"
+      - "item"
+      - "sku"
+      - "goods"
+      - "service"
+      - "price"
+    exclude_keywords:
+      - "archived"
+      - "deleted"
+      - "inactive"
+    synonyms:
+      - "product"
+      - "item"
+      - "goods"
+      - "service"
+      - "sku"
+    quality_score: 0.91

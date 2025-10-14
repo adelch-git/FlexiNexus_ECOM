@@ -1,0 +1,187 @@
+name: Automated Benchmark Suite
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: 'Platforms to benchmark (comma-separated or "all")'
+        required: false
+        default: 'all'
+      strict:
+        description: 'Enable strict mode'
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    
+    strategy:
+      matrix:
+        python-version: ['3.11']
+    
+    steps:
+      - name: 📥 Checkout code
+        uses: actions/checkout@v4
+      
+      - name: 🐍 Setup Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+      
+      - name: 📦 Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r curateur-cadeaux/backend/requirements.txt
+          pip install dredd schemathesis
+      
+      - name: 📊 Run Benchmark Suite
+        id: benchmark
+        working-directory: curateur-cadeaux/backend
+        run: |
+          python bench_runner.py \
+            --platforms ${{ github.event.inputs.platforms || 'all' }} \
+            --output artifacts/ \
+            ${{ github.event.inputs.strict == 'true' && '--strict' || '' }} \
+            --verbose
+        continue-on-error: true
+      
+      - name: 🔍 Check Promotion Gate
+        id: gate
+        working-directory: curateur-cadeaux/backend
+        run: |
+          python -c "
+          import json
+          import sys
+          
+          with open('artifacts/benchmark_report.json', 'r') as f:
+              report = json.load(f)
+          
+          summary = report['summary']
+          print(f\"📊 Summary:\")
+          print(f\"  Platforms: {summary['total_platforms']}\")
+          print(f\"  Success: {summary['successful']} ✅\")
+          print(f\"  Failed: {summary['failed']} ❌\")
+          print(f\"  Promoted: {summary['promoted']} 🚀\")
+          print(f\"  Blocked: {summary['blocked']} 🚫\")
+          print(f\"  Avg Precision: {summary['avg_precision']:.3f}\")
+          print(f\"  Avg Recall: {summary['avg_recall']:.3f}\")
+          print()
+          
+          # Check each platform
+          all_passed = True
+          for platform, result in report['platforms'].items():
+              if not result['success']:
+                  print(f\"❌ {platform}: {result['error']}\")
+                  all_passed = False
+              elif result['decision']['should_block']:
+                  print(f\"🚫 {platform}: {result['decision']['reason']}\")
+                  all_passed = False
+              else:
+                  metrics = result['metrics']
+                  print(f\"✅ {platform}: P={metrics['precision']:.3f} R={metrics['recall']:.3f} F1={metrics['f1']:.3f}\")
+          
+          if not all_passed:
+              print()
+              print('❌ Benchmark failed: Some platforms did not pass quality gates')
+              sys.exit(1)
+          
+          print()
+          print('✅ All platforms passed quality gates!')
+          "
+        continue-on-error: false
+      
+      - name: 📤 Upload Benchmark Results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: benchmark-results-${{ matrix.python-version }}
+          path: |
+            curateur-cadeaux/backend/artifacts/
+          retention-days: 30
+      
+      - name: 📈 Export to Prometheus (if configured)
+        if: success() && env.PROMETHEUS_PUSHGATEWAY
+        working-directory: curateur-cadeaux/backend
+        run: |
+          curl -X POST ${{ secrets.PROMETHEUS_PUSHGATEWAY }}/metrics/job/benchmark_suite \
+            --data-binary @artifacts/metrics.prom
+        continue-on-error: true
+      
+      - name: 💬 Comment PR with Results
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/github-script@v6
+        with:
+          script: |
+            const fs = require('fs');
+            const report = JSON.parse(
+              fs.readFileSync('curateur-cadeaux/backend/artifacts/benchmark_report.json', 'utf8')
+            );
+            
+            const summary = report.summary;
+            const emoji = summary.failed === 0 && summary.blocked === 0 ? '✅' : '❌';
+            
+            let comment = `## ${emoji} Benchmark Suite Results\n\n`;
+            comment += `**Summary**:\n`;
+            comment += `- Platforms: ${summary.total_platforms}\n`;
+            comment += `- Success: ${summary.successful} ✅\n`;
+            comment += `- Failed: ${summary.failed} ❌\n`;
+            comment += `- Promoted: ${summary.promoted} 🚀\n`;
+            comment += `- Blocked: ${summary.blocked} 🚫\n`;
+            comment += `- Avg Precision: ${summary.avg_precision.toFixed(3)}\n`;
+            comment += `- Avg Recall: ${summary.avg_recall.toFixed(3)}\n\n`;
+            
+            comment += `**Platform Details**:\n\n`;
+            comment += `| Platform | Status | Decision | Precision | Recall | F1 |\n`;
+            comment += `|----------|--------|----------|-----------|--------|----|\n`;
+            
+            for (const [platform, result] of Object.entries(report.platforms)) {
+              const statusIcon = result.success ? '✅' : '❌';
+              const decisionIcon = result.decision?.should_promote ? '🚀' : 
+                                   result.decision?.should_block ? '🚫' : '⏸️';
+              
+              if (result.metrics) {
+                comment += `| ${platform} | ${statusIcon} | ${decisionIcon} | `;
+                comment += `${result.metrics.precision.toFixed(3)} | `;
+                comment += `${result.metrics.recall.toFixed(3)} | `;
+                comment += `${result.metrics.f1.toFixed(3)} |\n`;
+              } else {
+                comment += `| ${platform} | ${statusIcon} | - | - | - | - |\n`;
+              }
+            }
+            
+            comment += `\n<details>\n<summary>View full report</summary>\n\n`;
+            comment += `\`\`\`json\n${JSON.stringify(report, null, 2)}\n\`\`\`\n`;
+            comment += `</details>`;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+      
+      - name: ✅ Success
+        if: success()
+        run: |
+          echo "✅ Benchmark suite completed successfully!"
+          echo "All platforms passed quality gates 🚀"
+      
+      - name: ❌ Failure
+        if: failure()
+        run: |
+          echo "❌ Benchmark suite failed!"
+          echo "Check the logs and artifacts for details"
+          exit 1
+

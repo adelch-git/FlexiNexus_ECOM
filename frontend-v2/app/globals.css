@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   ULTRA PROFESSIONAL DESIGN SYSTEM v2.0
+   Inspired by: Linear, Vercel, Stripe
+   Theme: Light by default (Professional)
+   ============================================ */
+
+@layer base {
+  :root {
+    /* Light Theme (Default - Ultra Professional) */
+    --background: 0 0% 100%;           /* Pure white #FFFFFF */
+    --foreground: 0 0% 10%;            /* Almost black #1A1A1A */
+
+    --card: 0 0% 100%;                 /* White cards */
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;              /* White popovers */
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 217 91% 60%;            /* Professional blue #3B82F6 */
+    --primary-foreground: 0 0% 100%;   /* White text on primary */
+
+    --secondary: 210 17% 98%;          /* Subtle gray #F8F9FA */
+    --secondary-foreground: 0 0% 10%;
+
+    --muted: 210 17% 95%;              /* Light gray #F1F3F5 */
+    --muted-foreground: 215 14% 34%;   /* Medium gray #525B66 */
+
+    --accent: 210 17% 95%;             /* Light gray accent */
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84% 60%;          /* Professional red #EF4444 */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;             /* Light gray border #E5E7EB */
+    --input: 214 32% 91%;              /* Input border */
+    --ring: 217 91% 60%;               /* Focus ring (primary blue) */
+
+    --radius: 0.5rem;                  /* 8px default radius */
+  }
+
+  .dark {
+    /* Dark Theme (Optional - Not default) */
+    --background: 222 47% 11%;         /* Dark blue #0F172A */
+    --foreground: 210 40% 98%;         /* Almost white */
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;            /* Keep same blue */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 33% 17%;          /* Dark gray */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;          /* Darker red */
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Typography Scale */
+  h1 {
+    @apply text-4xl font-bold tracking-tight lg:text-5xl;
+  }
+  
+  h2 {
+    @apply text-3xl font-semibold tracking-tight lg:text-4xl;
+  }
+  
+  h3 {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  
+  h4 {
+    @apply text-xl font-semibold tracking-tight;
+  }
+  
+  h5 {
+    @apply text-lg font-semibold;
+  }
+  
+  h6 {
+    @apply text-base font-semibold;
+  }
+  
+  /* Links */
+  a {
+    @apply text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+  }
+  
+  /* Focus visible (Accessibility) */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  
+  /* Selection */
+  ::selection {
+    @apply bg-primary/20 text-foreground;
+  }
+  
+  /* Scrollbar (Professional) */
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/30 rounded-full hover:bg-muted-foreground/50;
+  }
+}
+
+@layer utilities {
+  /* Text gradients */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-600;
+  }
+  
+  /* Glass morphism (Subtle) */
+  .glass {
+    @apply bg-background/80 backdrop-blur-lg border border-border/50;
+  }
+  
+  /* Professional shadows */
+  .shadow-professional {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+  }
+  
+  .shadow-elevated {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Smooth transitions */
+  .transition-smooth {
+    @apply transition-all duration-200 ease-out;
+  }
+  
+  /* Professional hover lift */
+  .hover-lift {
+    @apply transition-smooth hover:shadow-elevated hover:-translate-y-0.5;
+  }
+  
+  /* Container max widths */
+  .container-sm {
+    @apply max-w-screen-sm mx-auto px-4;
+  }
+  
+  .container-md {
+    @apply max-w-screen-md mx-auto px-4;
+  }
+  
+  .container-lg {
+    @apply max-w-screen-lg mx-auto px-4;
+  }
+  
+  .container-xl {
+    @apply max-w-screen-xl mx-auto px-4;
+  }
+  
+  .container-2xl {
+    @apply max-w-screen-2xl mx-auto px-4;
+  }
+}
+
+/* Professional animations */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Professional loading skeleton */
+.skeleton {
+  @apply animate-pulse bg-muted rounded;
+}
+
+/* Professional separator */
+.separator {
+  @apply h-px bg-border w-full;
+}
+
+/* Print styles */
+@media print {
+  body {
+    @apply text-black bg-white;
+  }
+  
+  .no-print {
+    @apply hidden;
+  }
+}
+
+/* Reduced motion (Accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

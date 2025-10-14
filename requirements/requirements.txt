@@ -1,0 +1,12 @@
+# Gift Genie (FlexiNexus) - Complete Requirements
+# =====================================================
+# Master requirements file that includes all dependencies
+# Install: pip install -r requirements/requirements.txt
+
+# Include all requirement sets
+-r requirements-dev.txt
+-r requirements-observability.txt
+-r requirements-integrations.txt
+-r requirements-ci.txt
+
+# This file ensures all dependencies are installed for a complete development environment

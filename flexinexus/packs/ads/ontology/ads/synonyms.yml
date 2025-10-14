@@ -1,0 +1,61 @@
+# Ads/Marketing Synonyms
+
+version: "1.0"
+
+campaign:
+  - campaign
+  - ad_campaign
+  - marketing_campaign
+  - adcampaign
+
+ad_group:
+  - ad_group
+  - adgroup
+  - ad_set
+  - adset
+
+ad:
+  - ad
+  - creative
+  - advertisement
+  - ad_creative
+
+spend:
+  - spend
+  - cost
+  - budget_spent
+  - amount_spent
+  - cost_micros
+
+impressions:
+  - impressions
+  - views
+  - reach
+  - impression_count
+
+clicks:
+  - clicks
+  - click_count
+  - link_clicks
+
+conversions:
+  - conversions
+  - actions
+  - results
+  - conversion_count
+
+ctr:
+  - ctr
+  - click_through_rate
+  - clickthrough_rate
+
+cpc:
+  - cpc
+  - cost_per_click
+  - average_cpc
+
+roas:
+  - roas
+  - return_on_ad_spend
+  - roi
+  - return_on_investment

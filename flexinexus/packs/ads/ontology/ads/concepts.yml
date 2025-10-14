@@ -1,0 +1,98 @@
+# Ads/Marketing Ontology - Pack Vertical Complet
+# Vision: Leader mondial FlexiNexus
+
+version: "1.0"
+platform: ads_marketing
+domain: advertising
+
+concepts:
+  campaign:
+    include_keywords: ["campaign", "ad_campaign", "marketing_campaign"]
+    exclude_keywords: ["deleted", "archived", "draft"]
+    synonyms: ["campaign", "ad_campaign"]
+    type: entity
+    quality_score: 0.95
+
+  ad_group:
+    include_keywords: ["ad_group", "adgroup", "ad_set", "adset"]
+    exclude_keywords: ["deleted", "paused"]
+    synonyms: ["ad_group", "adset", "ad_set"]
+    type: entity
+    quality_score: 0.93
+
+  ad:
+    include_keywords: ["ad", "creative", "advertisement"]
+    exclude_keywords: ["deleted", "rejected"]
+    synonyms: ["ad", "creative", "advertisement"]
+    type: entity
+    quality_score: 0.94
+
+  spend:
+    include_keywords: ["spend", "cost", "budget", "spent"]
+    exclude_keywords: []
+    synonyms: ["spend", "cost"]
+    type: field
+    quality_score: 0.96
+
+  impressions:
+    include_keywords: ["impressions", "views", "reach"]
+    exclude_keywords: []
+    synonyms: ["impressions", "views"]
+    type: field
+    quality_score: 0.95
+
+  clicks:
+    include_keywords: ["clicks", "click_count"]
+    exclude_keywords: []
+    synonyms: ["clicks"]
+    type: field
+    quality_score: 0.96
+
+  conversions:
+    include_keywords: ["conversions", "actions", "results"]
+    exclude_keywords: []
+    synonyms: ["conversions", "results"]
+    type: field
+    quality_score: 0.94
+
+  ctr:
+    include_keywords: ["ctr", "click_through_rate", "clickthrough_rate"]
+    exclude_keywords: []
+    synonyms: ["ctr", "click_through_rate"]
+    type: field
+    quality_score: 0.95
+
+  cpc:
+    include_keywords: ["cpc", "cost_per_click"]
+    exclude_keywords: []
+    synonyms: ["cpc", "cost_per_click"]
+    type: field
+    quality_score: 0.95
+
+  roas:
+    include_keywords: ["roas", "return_on_ad_spend", "roi"]
+    exclude_keywords: []
+    synonyms: ["roas", "roi"]
+    type: field
+    quality_score: 0.96
+
+  budget:
+    include_keywords: ["budget", "daily_budget", "lifetime_budget"]
+    exclude_keywords: []
+    synonyms: ["budget"]
+    type: field
+    quality_score: 0.94
+
+  status:
+    include_keywords: ["status", "state", "campaign_status"]
+    exclude_keywords: []
+    synonyms: ["status", "state"]
+    type: field
+    quality_score: 0.92
+
+  targeting:
+    include_keywords: ["targeting", "audience", "target_audience"]
+    exclude_keywords: []
+    synonyms: ["targeting", "audience"]
+    type: entity
+    quality_score: 0.93

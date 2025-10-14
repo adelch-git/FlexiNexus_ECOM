@@ -1,0 +1,17 @@
+{
+  "platform": "jsonapi",
+  "generation_timestamp": "2025-10-05T02:33:02.359833+00:00",
+  "schema_confidence": 0.75,
+  "overall_quality": 0.0,
+  "entity_count": 6,
+  "concept_count": 0,
+  "generation_time_ms": 205.99880000008852,
+  "semantic_coverage": {},
+  "field_mappings": {},
+  "generator_version": "1.0.0",
+  "config": {
+    "min_concept_confidence": 0.7,
+    "min_quality_score": 0.6,
+    "max_concepts": 200
+  }
+}

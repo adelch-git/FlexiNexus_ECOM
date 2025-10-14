@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: flexinexus
+  labels:
+    app.kubernetes.io/name: flexinexus
+    app.kubernetes.io/component: namespace
+    app.kubernetes.io/part-of: flexinexus-platform
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flexinexus-config
+  namespace: flexinexus
+  labels:
+    app.kubernetes.io/name: flexinexus
+    app.kubernetes.io/component: config
+data:
+  ENVIRONMENT: "k8s"
+  ENABLE_STRUCTURED_LOGS: "true"
+  DEFAULT_PLATFORM: "ebay"
+  CATALOG_PLATFORM: "ebay"
+  CORS_ORIGINS: "http://localhost:3000,https://flexinexus.app"
+  CORS_CREDENTIALS: "false"
+  CORS_METHODS: "GET,POST,PUT,DELETE,OPTIONS"
+  REDIS_URL: "redis://redis-service:6379"
+  # Rate limiting
+  RATE_LIMIT_ONTOLOGY_GENERATE: "10"
+  RATE_LIMIT_UNIVERSAL_SEARCH: "100"
+  # Cache TTLs
+  SUGGESTIONS_CACHE_TTL: "1800"
+  PRODUCT_CACHE_TTL: "86400"
+  # Quality thresholds
+  MIN_RATING: "4.2"
+  MIN_REVIEWS: "50"

@@ -1,0 +1,33 @@
+# Gift Genie (FlexiNexus) - CI/CD Requirements
+# =====================================================
+# Continuous Integration and Deployment dependencies
+# Install: pip install -r requirements/requirements-ci.txt
+
+# Include core requirements
+-r requirements-core.txt
+
+# Testing & Coverage
+pytest==7.4.3
+pytest-cov==4.1.0
+pytest-xdist==3.5.0
+coverage==7.3.2
+codecov==2.1.13
+
+# Code Quality
+black==24.1.0
+isort==5.13.2
+flake8==6.1.0
+mypy==1.7.1
+bandit==1.7.5
+safety==2.3.5
+pylint==3.0.2
+
+# Documentation
+sphinx==7.2.6
+sphinx-rtd-theme==1.3.0
+
+# CI/CD Tools
+twine==4.0.2
+build==1.0.3
+setuptools==69.0.2
+wheel==0.41.3

@@ -1,0 +1,114 @@
+version: "1.0"
+pack: ecommerce
+concept: Inventory
+description: "Product inventory and availability information"
+extends: "Core.State"
+
+properties:
+  # Identifiers
+  inventory_id:
+    type: string
+    required: false
+    description: "Inventory record ID"
+
+  product_id:
+    type: string
+    required: true
+    description: "Product ID"
+    relation: "Product"
+
+  variant_id:
+    type: string
+    required: false
+    description: "Variant ID (if applicable)"
+    relation: "Variant"
+
+  # Stock information
+  quantity:
+    type: integer
+    required: true
+    description: "Available quantity"
+    validation:
+      min: 0
+
+  reserved_quantity:
+    type: integer
+    required: false
+    description: "Quantity reserved for orders"
+    validation:
+      min: 0
+
+  available_quantity:
+    type: integer
+    required: false
+    description: "Quantity available for purchase"
+    validation:
+      min: 0
+    computed: "quantity - reserved_quantity"
+
+  # Availability status
+  in_stock:
+    type: boolean
+    required: true
+    description: "Whether item is in stock"
+    computed: "available_quantity > 0"
+
+  availability:
+    type: string
+    required: false
+    description: "Availability status"
+    validation:
+      enum: ["in_stock", "out_of_stock", "backorder", "preorder", "discontinued"]
+
+  # Location
+  warehouse_location:
+    type: string
+    required: false
+    description: "Warehouse/location code"
+
+  # Thresholds
+  low_stock_threshold:
+    type: integer
+    required: false
+    description: "Quantity threshold for low stock alerts"
+    validation:
+      min: 0
+
+  is_low_stock:
+    type: boolean
+    required: false
+    description: "Whether stock is low"
+    computed: "available_quantity <= low_stock_threshold"
+
+  # Timestamps
+  updated_at:
+    type: datetime
+    required: false
+    description: "Last inventory update"
+
+platform_hints:
+  shopify:
+    product_id: "inventory_item.product_id"
+    quantity: "inventory_level.available"
+    warehouse_location: "location.name"
+
+  ebay:
+    product_id: "sku"
+    quantity: "availability.shipToLocationAvailability.quantity"
+    availability: "availability.shipToLocationAvailability.status"
+
+  amazon:
+    product_id: "SKU"
+    quantity: "Quantity"
+    availability: "Condition"
+
+validators:
+  - name: "quantity_non_negative"
+    rule: "quantity >= 0"
+    severity: "error"
+    message: "Quantity cannot be negative"
+
+  - name: "reserved_not_exceed"
+    rule: "reserved_quantity <= quantity"
+    severity: "error"
+    message: "Reserved quantity cannot exceed total quantity"

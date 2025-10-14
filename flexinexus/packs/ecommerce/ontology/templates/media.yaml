@@ -1,0 +1,445 @@
+version: "1.0"
+pack: ecommerce
+concept: Media
+description: "Product media assets (images, videos, 360° views)"
+extends: "Core.Asset"
+
+properties:
+  # Identifiers
+  media_id:
+    type: string
+    required: true
+    description: "Unique media asset identifier"
+
+  product_id:
+    type: string
+    required: true
+    description: "Product ID this media belongs to"
+    relation: "Product"
+
+  variant_id:
+    type: string
+    required: false
+    description: "Variant ID (if media is variant-specific)"
+    relation: "Variant"
+
+  # Media type
+  media_type:
+    type: string
+    required: true
+    description: "Type of media asset"
+    validation:
+      enum: ["image", "video", "360_view", "ar_model", "pdf", "document"]
+    examples:
+      - "image"
+      - "video"
+      - "360_view"
+
+  # URL & Storage
+  url:
+    type: string
+    required: true
+    description: "Media asset URL"
+    validation:
+      url_format: true
+      url_accessible: true
+      https_required: true
+    examples:
+      - "https://cdn.example.com/products/image.jpg"
+      - "https://cdn.example.com/videos/demo.mp4"
+
+  cdn_url:
+    type: string
+    required: false
+    description: "CDN-optimized URL"
+    validation:
+      url_format: true
+
+  thumbnail_url:
+    type: string
+    required: false
+    description: "Thumbnail URL (for videos/360 views)"
+    validation:
+      url_format: true
+
+  # Image-specific properties
+  width:
+    type: integer
+    required: false
+    description: "Image/video width in pixels"
+    validation:
+      min: 1
+      max: 10000
+    examples:
+      - 1920
+      - 800
+
+  height:
+    type: integer
+    required: false
+    description: "Image/video height in pixels"
+    validation:
+      min: 1
+      max: 10000
+    examples:
+      - 1080
+      - 600
+
+  aspect_ratio:
+    type: string
+    required: false
+    description: "Aspect ratio"
+    computed: "calculate_aspect_ratio(width, height)"
+    examples:
+      - "16:9"
+      - "4:3"
+      - "1:1"
+
+  file_size:
+    type: integer
+    required: false
+    description: "File size in bytes"
+    validation:
+      min: 0
+      max: 104857600  # 100MB max
+    examples:
+      - 524288  # 512KB
+      - 2097152  # 2MB
+
+  file_format:
+    type: string
+    required: false
+    description: "File format/extension"
+    validation:
+      enum: ["jpg", "jpeg", "png", "webp", "gif", "svg", "mp4", "webm", "mov", "glb", "usdz", "pdf"]
+    examples:
+      - "jpg"
+      - "png"
+      - "mp4"
+
+  mime_type:
+    type: string
+    required: false
+    description: "MIME type"
+    validation:
+      pattern: "^[a-z]+/[a-z0-9+.-]+$"
+    examples:
+      - "image/jpeg"
+      - "video/mp4"
+      - "model/gltf-binary"
+
+  # Metadata
+  alt_text:
+    type: string
+    required: false
+    description: "Alternative text for accessibility"
+    validation:
+      max_length: 500
+    examples:
+      - "Red wireless headphones on white background"
+      - "Product demonstration video"
+
+  title:
+    type: string
+    required: false
+    description: "Media title"
+    validation:
+      max_length: 200
+
+  caption:
+    type: string
+    required: false
+    description: "Media caption"
+    validation:
+      max_length: 1000
+
+  # Position & Display
+  position:
+    type: integer
+    required: false
+    description: "Display order/position"
+    validation:
+      min: 0
+    default: 0
+
+  is_primary:
+    type: boolean
+    required: false
+    description: "Whether this is the primary/featured media"
+    default: false
+
+  is_thumbnail:
+    type: boolean
+    required: false
+    description: "Whether this is used as thumbnail"
+    default: false
+
+  # Video-specific properties
+  duration:
+    type: integer
+    required: false
+    description: "Video duration in seconds"
+    validation:
+      min: 0
+      max: 3600  # 1 hour max
+    examples:
+      - 30   # 30 seconds
+      - 120  # 2 minutes
+
+  video_codec:
+    type: string
+    required: false
+    description: "Video codec"
+    validation:
+      enum: ["h264", "h265", "vp8", "vp9", "av1"]
+
+  audio_codec:
+    type: string
+    required: false
+    description: "Audio codec"
+    validation:
+      enum: ["aac", "mp3", "opus", "vorbis"]
+
+  # 360° view properties
+  frame_count:
+    type: integer
+    required: false
+    description: "Number of frames in 360° view"
+    validation:
+      min: 8
+      max: 72
+    examples:
+      - 24  # 24 frames
+      - 36  # 36 frames
+
+  rotation_axis:
+    type: string
+    required: false
+    description: "Rotation axis for 360° view"
+    validation:
+      enum: ["horizontal", "vertical", "both"]
+    default: "horizontal"
+
+  # AR/3D model properties
+  model_format:
+    type: string
+    required: false
+    description: "3D model format"
+    validation:
+      enum: ["glb", "gltf", "usdz", "obj", "fbx"]
+
+  polygon_count:
+    type: integer
+    required: false
+    description: "Number of polygons in 3D model"
+    validation:
+      min: 0
+
+  # Quality & Optimization
+  quality_score:
+    type: number
+    required: false
+    description: "Media quality score (0-1)"
+    validation:
+      min: 0
+      max: 1
+    examples:
+      - 0.95  # High quality
+      - 0.75  # Medium quality
+
+  is_optimized:
+    type: boolean
+    required: false
+    description: "Whether media has been optimized"
+    default: false
+
+  optimization_date:
+    type: datetime
+    required: false
+    description: "When media was optimized"
+
+  # Responsive variants
+  variants:
+    type: array
+    items: object
+    required: false
+    description: "Responsive variants (different sizes)"
+    examples:
+      - [
+          {"size": "small", "width": 400, "url": "https://cdn.example.com/small.jpg"},
+          {"size": "medium", "width": 800, "url": "https://cdn.example.com/medium.jpg"},
+          {"size": "large", "width": 1600, "url": "https://cdn.example.com/large.jpg"}
+        ]
+
+  # Tags & Categories
+  tags:
+    type: array
+    items: string
+    required: false
+    description: "Media tags for organization"
+    examples:
+      - ["lifestyle", "outdoor", "action"]
+      - ["product", "white-background"]
+
+  category:
+    type: string
+    required: false
+    description: "Media category"
+    validation:
+      enum: ["product", "lifestyle", "detail", "packaging", "infographic", "demo", "tutorial"]
+
+  # Timestamps
+  created_at:
+    type: datetime
+    required: false
+    description: "When media was created/uploaded"
+
+  updated_at:
+    type: datetime
+    required: false
+    description: "When media was last updated"
+
+  # Source tracking
+  source:
+    type: string
+    required: false
+    description: "Source of media"
+    validation:
+      enum: ["upload", "url", "api", "generated", "stock"]
+
+  source_url:
+    type: string
+    required: false
+    description: "Original source URL (if imported)"
+
+# Platform-specific mappings
+platform_hints:
+  shopify:
+    media_id: "product.images[].id"
+    url: "product.images[].src"
+    alt_text: "product.images[].alt"
+    position: "product.images[].position"
+    width: "product.images[].width"
+    height: "product.images[].height"
+
+  ebay:
+    url: "product.image.imageUrl"
+    width: "product.image.width"
+    height: "product.image.height"
+
+  amazon:
+    url: "Images.Primary.Large.URL"
+    width: "Images.Primary.Large.Width"
+    height: "Images.Primary.Large.Height"
+
+# Validators
+validators:
+  - name: "url_valid"
+    rule: "url matches ^https?://.+"
+    severity: "error"
+    message: "Media URL must be valid HTTP(S) URL"
+
+  - name: "url_accessible"
+    rule: "url_is_accessible(url)"
+    severity: "warning"
+    message: "Media URL is not accessible"
+
+  - name: "https_required"
+    rule: "url starts_with 'https://'"
+    severity: "warning"
+    message: "HTTPS is recommended for media URLs"
+
+  - name: "dimensions_valid"
+    rule: "width > 0 AND height > 0"
+    severity: "error"
+    message: "Width and height must be positive"
+
+  - name: "file_size_reasonable"
+    rule: "file_size <= 10485760"  # 10MB
+    severity: "warning"
+    message: "File size should be under 10MB for optimal performance"
+
+  - name: "alt_text_recommended"
+    rule: "alt_text is not empty"
+    severity: "warning"
+    message: "Alt text is recommended for accessibility"
+
+  - name: "aspect_ratio_standard"
+    rule: "aspect_ratio IN ['1:1', '4:3', '16:9', '3:2']"
+    severity: "info"
+    message: "Standard aspect ratios are recommended"
+
+# Business rules
+business_rules:
+  - name: "primary_image_required"
+    platforms: ["shopify", "ebay", "amazon"]
+    rule: "at_least_one_primary_image"
+    severity: "error"
+    message: "At least one primary image is required"
+
+  - name: "min_image_dimensions"
+    platforms: ["ebay", "amazon"]
+    rule: "width >= 500 AND height >= 500"
+    severity: "warning"
+    message: "Images should be at least 500x500 pixels"
+
+  - name: "max_images_per_product"
+    platforms: ["shopify"]
+    rule: "image_count <= 250"
+    severity: "error"
+    message: "Shopify allows maximum 250 images per product"
+
+# Transforms
+transforms:
+  - name: "optimize_image"
+    description: "Optimize image for web (compress, resize)"
+    function: "optimize_image_for_web"
+
+  - name: "generate_thumbnail"
+    description: "Generate thumbnail from image/video"
+    function: "generate_thumbnail"
+
+  - name: "calculate_aspect_ratio"
+    description: "Calculate aspect ratio from dimensions"
+    function: "calculate_aspect_ratio"
+
+  - name: "extract_video_metadata"
+    description: "Extract metadata from video file"
+    function: "extract_video_metadata"
+
+# Examples
+examples:
+  - description: "Primary product image"
+    data:
+      media_id: "img_12345"
+      product_id: "prod_12345"
+      media_type: "image"
+      url: "https://cdn.example.com/products/headphones.jpg"
+      width: 1920
+      height: 1080
+      aspect_ratio: "16:9"
+      file_size: 524288
+      file_format: "jpg"
+      mime_type: "image/jpeg"
+      alt_text: "Red wireless headphones on white background"
+      position: 0
+      is_primary: true
+      quality_score: 0.95
+
+  - description: "Product demo video"
+    data:
+      media_id: "vid_67890"
+      product_id: "prod_12345"
+      media_type: "video"
+      url: "https://cdn.example.com/videos/demo.mp4"
+      thumbnail_url: "https://cdn.example.com/videos/demo-thumb.jpg"
+      width: 1920
+      height: 1080
+      duration: 45
+      file_format: "mp4"
+      mime_type: "video/mp4"
+      video_codec: "h264"
+      audio_codec: "aac"
+      alt_text: "Product demonstration video"
+      position: 1
+

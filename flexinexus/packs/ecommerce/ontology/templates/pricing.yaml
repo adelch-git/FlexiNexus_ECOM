@@ -1,0 +1,429 @@
+version: "1.0"
+pack: ecommerce
+concept: Pricing
+description: "Product pricing information (list price, sale price, tiers, currency, tax)"
+extends: "Core.MonetaryAmount"
+
+properties:
+  # Identifiers
+  pricing_id:
+    type: string
+    required: false
+    description: "Unique pricing record identifier"
+
+  product_id:
+    type: string
+    required: true
+    description: "Product ID this pricing belongs to"
+    relation: "Product"
+
+  variant_id:
+    type: string
+    required: false
+    description: "Variant ID (if pricing is variant-specific)"
+    relation: "Variant"
+
+  # Base pricing (REQUIRED)
+  price:
+    type: number
+    required: true
+    description: "Current selling price"
+    validation:
+      min: 0
+      max: 1000000000  # 1 billion max
+    examples:
+      - 29.99
+      - 149.50
+      - 1999.00
+
+  currency:
+    type: string
+    required: true
+    description: "Currency code (ISO 4217)"
+    validation:
+      pattern: "^[A-Z]{3}$"
+      enum: ["USD", "EUR", "GBP", "CAD", "AUD", "JPY", "CNY", "INR", "BRL", "MXN", "CHF", "SEK", "NOK", "DKK", "PLN", "CZK", "HUF", "RON", "BGN", "HRK", "RUB", "TRY", "ZAR", "KRW", "SGD", "HKD", "TWD", "THB", "MYR", "IDR", "PHP", "VND", "AED", "SAR", "QAR", "KWD", "BHD", "OMR", "JOD", "ILS", "EGP", "MAD", "TND", "DZD", "LYD", "NGN", "GHS", "KES", "UGX", "TZS", "ZMW", "BWP", "MUR", "SCR", "MGA", "XOF", "XAF", "CLP", "COP", "PEN", "ARS", "UYU", "PYG", "BOB", "VEF", "CRC", "GTQ", "HNL", "NIO", "PAB", "DOP", "JMD", "TTD", "BBD", "BSD", "BZD", "XCD", "AWG", "ANG", "SRD", "GYD", "FJD", "PGK", "SBD", "VUV", "WST", "TOP", "NZD"]
+    default: "USD"
+    examples:
+      - "USD"
+      - "EUR"
+      - "GBP"
+
+  # Comparison pricing
+  compare_at_price:
+    type: number
+    required: false
+    description: "Original/list price (before discount)"
+    validation:
+      min: 0
+    examples:
+      - 49.99  # Was $49.99, now $29.99
+
+  list_price:
+    type: number
+    required: false
+    description: "Manufacturer's suggested retail price (MSRP)"
+    validation:
+      min: 0
+
+  # Discount
+  discount_amount:
+    type: number
+    required: false
+    description: "Discount amount"
+    computed: "compare_at_price - price"
+    validation:
+      min: 0
+
+  discount_percentage:
+    type: number
+    required: false
+    description: "Discount percentage"
+    computed: "(compare_at_price - price) / compare_at_price * 100"
+    validation:
+      min: 0
+      max: 100
+    examples:
+      - 20.0  # 20% off
+      - 50.0  # 50% off
+
+  # Cost & Margin
+  cost:
+    type: number
+    required: false
+    description: "Cost of goods sold (COGS)"
+    validation:
+      min: 0
+    examples:
+      - 15.00  # Cost $15, sell $29.99
+
+  margin:
+    type: number
+    required: false
+    description: "Profit margin"
+    computed: "price - cost"
+    validation:
+      min: 0
+
+  margin_percentage:
+    type: number
+    required: false
+    description: "Profit margin percentage"
+    computed: "(price - cost) / price * 100"
+    validation:
+      min: 0
+      max: 100
+    examples:
+      - 50.0  # 50% margin
+
+  # Tax
+  tax_included:
+    type: boolean
+    required: false
+    description: "Whether tax is included in price"
+    default: false
+
+  tax_rate:
+    type: number
+    required: false
+    description: "Tax rate (percentage)"
+    validation:
+      min: 0
+      max: 100
+    examples:
+      - 20.0  # 20% VAT
+      - 8.5   # 8.5% sales tax
+
+  tax_amount:
+    type: number
+    required: false
+    description: "Tax amount"
+    computed: "price * (tax_rate / 100)"
+    validation:
+      min: 0
+
+  price_with_tax:
+    type: number
+    required: false
+    description: "Price including tax"
+    computed: "price + tax_amount"
+
+  # Tiered pricing
+  tier_prices:
+    type: array
+    items: object
+    required: false
+    description: "Volume/quantity-based pricing tiers"
+    examples:
+      - [
+          {"min_quantity": 1, "max_quantity": 9, "price": 29.99},
+          {"min_quantity": 10, "max_quantity": 49, "price": 27.99},
+          {"min_quantity": 50, "max_quantity": null, "price": 24.99}
+        ]
+
+  # Multi-currency pricing
+  prices_by_currency:
+    type: object
+    required: false
+    description: "Prices in different currencies"
+    examples:
+      - {
+          "USD": 29.99,
+          "EUR": 27.50,
+          "GBP": 24.99,
+          "CAD": 39.99
+        }
+
+  # Regional pricing
+  prices_by_region:
+    type: object
+    required: false
+    description: "Prices by region/country"
+    examples:
+      - {
+          "US": 29.99,
+          "CA": 39.99,
+          "UK": 24.99,
+          "EU": 27.50
+        }
+
+  # Promotional pricing
+  on_sale:
+    type: boolean
+    required: false
+    description: "Whether product is on sale"
+    computed: "compare_at_price > price"
+    default: false
+
+  sale_start_date:
+    type: datetime
+    required: false
+    description: "Sale start date/time"
+
+  sale_end_date:
+    type: datetime
+    required: false
+    description: "Sale end date/time"
+
+  # Pricing rules
+  min_price:
+    type: number
+    required: false
+    description: "Minimum allowed price"
+    validation:
+      min: 0
+
+  max_price:
+    type: number
+    required: false
+    description: "Maximum allowed price"
+    validation:
+      min: 0
+
+  # Payment options
+  accepts_installments:
+    type: boolean
+    required: false
+    description: "Whether installment payments are accepted"
+    default: false
+
+  installment_plans:
+    type: array
+    items: object
+    required: false
+    description: "Available installment plans"
+    examples:
+      - [
+          {"months": 3, "monthly_payment": 10.00, "total": 30.00},
+          {"months": 6, "monthly_payment": 5.00, "total": 30.00}
+        ]
+
+  # Subscription pricing
+  is_subscription:
+    type: boolean
+    required: false
+    description: "Whether this is subscription pricing"
+    default: false
+
+  subscription_interval:
+    type: string
+    required: false
+    description: "Subscription billing interval"
+    validation:
+      enum: ["daily", "weekly", "monthly", "quarterly", "yearly"]
+
+  subscription_interval_count:
+    type: integer
+    required: false
+    description: "Number of intervals between billings"
+    validation:
+      min: 1
+    default: 1
+
+  # Timestamps
+  price_updated_at:
+    type: datetime
+    required: false
+    description: "When price was last updated"
+
+  effective_date:
+    type: datetime
+    required: false
+    description: "When this pricing becomes effective"
+
+  expiry_date:
+    type: datetime
+    required: false
+    description: "When this pricing expires"
+
+# Platform-specific mappings
+platform_hints:
+  shopify:
+    price: "product.variants[0].price"
+    compare_at_price: "product.variants[0].compare_at_price"
+    currency: "shop.currency"
+    tax_included: "product.variants[0].tax_code"
+
+  ebay:
+    price: "price.value"
+    currency: "price.currency"
+    compare_at_price: "originalPrice.value"
+
+  amazon:
+    price: "Offers.Listings[0].Price.Amount"
+    currency: "Offers.Listings[0].Price.Currency"
+    list_price: "Offers.Listings[0].SavingBasis.Amount"
+
+# Validators
+validators:
+  - name: "price_positive"
+    rule: "price > 0"
+    severity: "error"
+    message: "Price must be positive"
+
+  - name: "currency_valid"
+    rule: "currency matches ^[A-Z]{3}$"
+    severity: "error"
+    message: "Currency must be 3-letter ISO 4217 code"
+
+  - name: "compare_at_price_higher"
+    rule: "compare_at_price >= price"
+    severity: "warning"
+    message: "Compare-at price should be higher than or equal to current price"
+
+  - name: "discount_valid"
+    rule: "discount_percentage >= 0 AND discount_percentage <= 100"
+    severity: "error"
+    message: "Discount percentage must be between 0 and 100"
+
+  - name: "margin_positive"
+    rule: "margin >= 0"
+    severity: "warning"
+    message: "Margin should be positive (price should be higher than cost)"
+
+  - name: "tax_rate_valid"
+    rule: "tax_rate >= 0 AND tax_rate <= 100"
+    severity: "error"
+    message: "Tax rate must be between 0 and 100"
+
+  - name: "sale_dates_valid"
+    rule: "sale_end_date > sale_start_date"
+    severity: "error"
+    message: "Sale end date must be after start date"
+
+  - name: "tier_prices_ascending"
+    rule: "tier_prices_are_descending_by_quantity"
+    severity: "error"
+    message: "Tier prices should decrease as quantity increases"
+
+# Business rules
+business_rules:
+  - name: "price_required"
+    platforms: ["shopify", "ebay", "amazon"]
+    rule: "price is not empty AND price > 0"
+    severity: "error"
+    message: "Price is required and must be positive"
+
+  - name: "currency_required"
+    platforms: ["shopify", "ebay", "amazon"]
+    rule: "currency is not empty"
+    severity: "error"
+    message: "Currency is required"
+
+  - name: "compare_at_price_for_sale"
+    platforms: ["shopify"]
+    rule: "IF on_sale THEN compare_at_price"
+    severity: "warning"
+    message: "Compare-at price recommended for sale items"
+
+# Transforms
+transforms:
+  - name: "convert_currency"
+    description: "Convert price to different currency"
+    function: "convert_currency"
+
+  - name: "calculate_discount"
+    description: "Calculate discount amount and percentage"
+    function: "calculate_discount"
+
+  - name: "calculate_margin"
+    description: "Calculate profit margin"
+    function: "calculate_margin"
+
+  - name: "calculate_tax"
+    description: "Calculate tax amount"
+    function: "calculate_tax"
+
+  - name: "format_price"
+    description: "Format price for display"
+    function: "format_price"
+
+# Examples
+examples:
+  - description: "Simple product pricing"
+    data:
+      product_id: "prod_12345"
+      price: 29.99
+      currency: "USD"
+      tax_included: false
+      tax_rate: 8.5
+
+  - description: "Sale pricing with discount"
+    data:
+      product_id: "prod_67890"
+      price: 79.99
+      compare_at_price: 99.99
+      currency: "USD"
+      discount_amount: 20.00
+      discount_percentage: 20.0
+      on_sale: true
+      sale_start_date: "2025-10-01T00:00:00Z"
+      sale_end_date: "2025-10-31T23:59:59Z"
+
+  - description: "Tiered pricing for wholesale"
+    data:
+      product_id: "prod_11111"
+      price: 29.99
+      currency: "USD"
+      tier_prices:
+        - min_quantity: 1
+          max_quantity: 9
+          price: 29.99
+        - min_quantity: 10
+          max_quantity: 49
+          price: 27.99
+        - min_quantity: 50
+          max_quantity: null
+          price: 24.99
+
+  - description: "Multi-currency pricing"
+    data:
+      product_id: "prod_22222"
+      price: 29.99
+      currency: "USD"
+      prices_by_currency:
+        USD: 29.99
+        EUR: 27.50
+        GBP: 24.99
+        CAD: 39.99
+

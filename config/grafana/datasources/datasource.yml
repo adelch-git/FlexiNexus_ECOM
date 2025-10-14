@@ -1,0 +1,15 @@
+# Grafana Datasources Configuration
+# Phase 3.3: One-Click Deployment
+
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true
+    jsonData:
+      timeInterval: 15s
+      httpMethod: POST

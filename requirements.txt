@@ -1,3 +1,137 @@
--r curateur-cadeaux/backend/requirements.txt
-pytest>=7.4
-requests>=2.31
+# FlexiNexus - Requirements Consolidés
+# =================================
+#
+# Dépendances principales du système FlexiNexus unifié
+# Résolution des 21 conflits de dépendances détectés
+#
+
+# Core FastAPI & Web
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pydantic==2.4.2
+python-multipart==0.0.9
+httpx==0.27.0
+aiofiles==23.2.0
+aioredis==2.0.1
+python-dotenv==1.0.1
+
+# AI & Machine Learning - Neural Ontology Network
+torch==2.0.0
+pytorch-lightning==2.1.0
+transformers==4.35.0
+sentence-transformers==3.0.1
+faiss-cpu==1.7.4
+tokenizers==0.15.0
+datasets==2.14.0
+accelerate==0.24.0
+wandb==0.16.0
+tensorboard==2.15.0
+hydra-core==1.3.2
+omegaconf==2.3.0
+
+# Vector Database & RAG System
+qdrant-client==1.7.0  # Production vector database for RAG
+
+# Scientific Computing
+numpy==1.26.2
+pandas==2.0.3
+scipy==1.11.4
+scikit-learn==1.4.0
+plotly==5.17.0
+matplotlib==3.8.0
+seaborn==0.13.0
+
+# Graph & Network Analysis
+networkx==3.2.1
+graph-tool==2.45  # For advanced graph algorithms
+dgl==1.1.2  # Deep Graph Library for GNN
+torch-geometric==2.4.0  # PyTorch Geometric for GNN (REQUIRED for Neural Ontology Network)
+torch-scatter==2.1.2  # PyG dependency
+torch-sparse==0.6.18  # PyG dependency
+torch-cluster==1.6.3  # PyG dependency
+torch-spline-conv==1.2.2  # PyG dependency
+
+# ONNX & Model Optimization
+onnx==1.15.0
+onnxruntime==1.16.1
+optimum==1.14.0
+
+# Data Processing & Quality
+beautifulsoup4==4.12.2
+lxml==4.9.3
+nltk==3.8.1
+spacy==3.7.2
+textblob==0.17.1
+fuzzywuzzy==0.18.0
+python-Levenshtein==0.23.0
+
+# Database & Storage
+redis==5.0.1
+sqlalchemy==2.0.23
+alembic==1.12.1
+psycopg2-binary==2.9.9
+
+# Monitoring & Observability
+prometheus-client==0.20.0
+opentelemetry-api==1.21.0
+opentelemetry-sdk==1.21.0
+opentelemetry-auto-instrumentation==0.42b0
+opentelemetry-exporter-jaeger-proto-grpc==1.21.0
+opentelemetry-exporter-otlp==1.21.0
+opentelemetry-instrumentation-fastapi==0.42b0
+opentelemetry-instrumentation-httpx==0.42b0
+opentelemetry-instrumentation-psycopg2==0.42b0
+opentelemetry-instrumentation-redis==0.42b0
+opentelemetry-instrumentation-requests==0.42b0
+psutil==5.9.6
+
+# Security & Authentication
+cryptography==41.0.7
+PyJWT==2.8.0
+bcrypt==4.1.1
+passlib[bcrypt]==1.7.4
+
+# API Documentation & Validation
+jsonschema==4.20.0
+openapi-spec-validator==0.7.1
+prance==23.6.21.0
+ruamel.yaml==0.18.5
+
+# Development & Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+pytest-xdist==3.5.0
+pytest-mock==3.12.0
+coverage==7.3.2
+black==24.1.0
+isort==5.13.2
+flake8==6.1.0
+mypy==1.7.1
+pre-commit==3.6.0
+
+# Deployment & Containers
+gunicorn==21.2.0
+docker==6.1.3
+kubernetes==28.1.0
+
+# Utilities
+click==8.1.7
+tqdm==4.66.1
+rich==13.7.0
+typer==0.9.0
+loguru==0.7.2
+croniter==2.0.1
+schedule==1.2.0
+celery==5.3.4
+
+# Platform Integrations
+shopify-python-api==12.2.0
+boto3==1.34.0
+azure-storage-blob==12.19.0
+google-cloud-storage==2.10.0
+
+# Additional ML Dependencies for Neural Ontology
+gymnasium==0.29.1  # For RL-based ontology optimization
+ray[tune]==2.8.0  # For hyperparameter optimization
+optuna==3.4.0  # Alternative hyperparameter optimization

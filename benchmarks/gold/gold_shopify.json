@@ -1,0 +1,149 @@
+{
+  "resource": {
+    "Product": {
+      "fields": {
+        "id": "id",
+        "title": "title",
+        "description": "description",
+        "descriptionHtml": "description_html",
+        "handle": "slug",
+        "productType": "category",
+        "vendor": "brand",
+        "status": "status",
+        "createdAt": "created_at",
+        "updatedAt": "updated_at",
+        "totalInventory": "total_stock",
+        "variants[].id": "variant_id",
+        "variants[].title": "variant_title",
+        "variants[].price": "price",
+        "variants[].compareAtPrice": "compare_at_price",
+        "variants[].availableForSale": "available",
+        "variants[].inventoryQuantity": "stock",
+        "variants[].weight": "weight",
+        "variants[].weightUnit": "weight_unit",
+        "variants[].sku": "sku",
+        "variants[].requiresShipping": "requires_shipping",
+        "variants[].selectedOptions[].name": "option_name",
+        "variants[].selectedOptions[].value": "option_value",
+        "images[].url": "image_url",
+        "images[].altText": "image_alt",
+        "images[].width": "image_width",
+        "images[].height": "image_height",
+        "metafields[].namespace": "metafield_namespace",
+        "metafields[].key": "metafield_key",
+        "metafields[].value": "metafield_value",
+        "metafields[].type": "metafield_type",
+        "seo.title": "seo_title",
+        "seo.description": "seo_description",
+        "options[].name": "option_name",
+        "options[].values": "option_values"
+      },
+      "unknown": [
+        "templateSuffix",
+        "publishedScope",
+        "onlineStoreUrl",
+        "onlineStorePreviewUrl"
+      ],
+      "abstain": [
+        "tags",
+        "variants[].image",
+        "metafields[].description",
+        "publishedAt"
+      ]
+    },
+    "Collection": {
+      "fields": {
+        "id": "id",
+        "title": "title",
+        "handle": "slug",
+        "description": "description",
+        "productsCount": "product_count",
+        "sortOrder": "sort_order",
+        "products[].id": "product_id",
+        "products[].title": "product_title",
+        "products[].productType": "product_type",
+        "products[].vendor": "product_vendor"
+      },
+      "unknown": [
+        "templateSuffix",
+        "image",
+        "disjunctive"
+      ],
+      "abstain": [
+        "ruleSet",
+        "publishedScope"
+      ]
+    },
+    "Order": {
+      "fields": {
+        "id": "id",
+        "name": "order_number",
+        "orderNumber": "order_number_int",
+        "createdAt": "created_at",
+        "updatedAt": "updated_at",
+        "currency": "currency",
+        "totalPrice": "total_price",
+        "subtotalPrice": "subtotal_price",
+        "totalTax": "total_tax",
+        "totalShippingPrice": "shipping_price",
+        "lineItems[].id": "line_item_id",
+        "lineItems[].title": "line_item_title",
+        "lineItems[].quantity": "quantity",
+        "lineItems[].price": "unit_price",
+        "lineItems[].totalDiscount": "discount",
+        "customer.id": "customer_id",
+        "customer.email": "customer_email",
+        "customer.firstName": "customer_first_name",
+        "customer.lastName": "customer_last_name",
+        "shippingAddress.address1": "shipping_address",
+        "shippingAddress.city": "shipping_city",
+        "shippingAddress.zip": "shipping_zip",
+        "shippingAddress.country": "shipping_country",
+        "billingAddress.address1": "billing_address",
+        "billingAddress.city": "billing_city",
+        "financialStatus": "payment_status",
+        "fulfillmentStatus": "fulfillment_status"
+      },
+      "unknown": [
+        "note",
+        "noteAttributes[].name",
+        "noteAttributes[].value",
+        "sourceName",
+        "processedAt"
+      ],
+      "abstain": [
+        "cancelReason",
+        "cancelledAt",
+        "closedAt",
+        "tags"
+      ]
+    },
+    "Variant": {
+      "fields": {
+        "id": "id",
+        "title": "variant_title",
+        "price": "price",
+        "compareAtPrice": "compare_at_price",
+        "sku": "sku",
+        "inventoryQuantity": "stock",
+        "weight": "weight",
+        "weightUnit": "weight_unit",
+        "requiresShipping": "requires_shipping",
+        "availableForSale": "available",
+        "selectedOptions[].name": "option_name",
+        "selectedOptions[].value": "option_value"
+      },
+      "unknown": [
+        "inventoryPolicy",
+        "inventoryManagement",
+        "barcode"
+      ],
+      "abstain": [
+        "taxable",
+        "fulfillmentService",
+        "image"
+      ]
+    }
+  }
+}
+

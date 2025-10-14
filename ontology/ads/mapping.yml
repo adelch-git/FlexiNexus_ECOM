@@ -1,0 +1,55 @@
+# Ads/Marketing Mapping - Multi-Platform Support
+# Supports: Google Ads, Meta Ads, TikTok Ads
+
+version: "1.0"
+
+# Google Ads Mappings
+google_ads:
+  campaign.id: campaign.id
+  campaign.name: campaign.name
+  campaign.status: campaign.status
+  campaign.budget: campaign.budget.amount_micros
+  ad_group.id: ad_group.id
+  ad_group.name: ad_group.name
+  ad.id: ad.id
+  ad.headline: ad.responsive_search_ad.headlines
+  metrics.impressions: metrics.impressions
+  metrics.clicks: metrics.clicks
+  metrics.cost_micros: spend
+  metrics.ctr: ctr
+  metrics.average_cpc: cpc
+  metrics.conversions: conversions
+
+# Meta Ads (Facebook/Instagram) Mappings
+meta_ads:
+  campaign.id: campaign.id
+  campaign.name: campaign.name
+  campaign.status: campaign.effective_status
+  campaign.daily_budget: campaign.daily_budget
+  adset.id: ad_group.id
+  adset.name: ad_group.name
+  ad.id: ad.id
+  ad.creative: ad.creative
+  insights.impressions: impressions
+  insights.clicks: clicks
+  insights.spend: spend
+  insights.ctr: ctr
+  insights.cpc: cpc
+  insights.actions: conversions
+
+# TikTok Ads Mappings
+tiktok_ads:
+  campaign_id: campaign.id
+  campaign_name: campaign.name
+  campaign_status: campaign.status
+  campaign_budget: campaign.budget
+  adgroup_id: ad_group.id
+  adgroup_name: ad_group.name
+  ad_id: ad.id
+  ad_text: ad.text
+  stat.impression: impressions
+  stat.click: clicks
+  stat.cost: spend
+  stat.ctr: ctr
+  stat.cpc: cpc
+  stat.conversion: conversions

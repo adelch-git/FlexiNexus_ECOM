@@ -1,0 +1,7 @@
+version: "1.0"
+categories:
+  payment: ["/v1/charges", "/v1/payment_intents"]
+  customer: ["/v1/customers"]
+  invoice: ["/v1/invoices"]
+  subscription: ["/v1/subscriptions"]
+  product: ["/v1/products", "/v1/prices"]

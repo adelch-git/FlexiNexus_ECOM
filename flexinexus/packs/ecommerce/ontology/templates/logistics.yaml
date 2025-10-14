@@ -1,0 +1,394 @@
+version: "1.0"
+pack: ecommerce
+concept: Logistics
+description: "Product logistics information (weight, dimensions, shipping)"
+extends: "Core.Metadata"
+
+properties:
+  # Identifiers
+  product_id:
+    type: string
+    required: true
+    description: "Product ID this logistics info belongs to"
+    relation: "Product"
+
+  variant_id:
+    type: string
+    required: false
+    description: "Variant ID (if applicable)"
+    relation: "Variant"
+
+  # Weight
+  weight:
+    type: number
+    required: false
+    description: "Product weight"
+    validation:
+      min: 0
+      max: 100000  # 100 tons max
+    examples:
+      - 0.5    # 500g
+      - 2.3    # 2.3kg
+      - 150.0  # 150kg
+
+  weight_unit:
+    type: string
+    required: false
+    description: "Weight unit"
+    validation:
+      enum: ["g", "kg", "oz", "lb", "ton"]
+    default: "kg"
+    examples:
+      - "kg"
+      - "lb"
+      - "g"
+
+  weight_kg:
+    type: number
+    required: false
+    description: "Weight in kilograms (normalized)"
+    computed: "convert_to_kg(weight, weight_unit)"
+    validation:
+      min: 0
+
+  # Dimensions
+  length:
+    type: number
+    required: false
+    description: "Product length"
+    validation:
+      min: 0
+      max: 10000  # 10 meters max
+    examples:
+      - 30.5  # 30.5cm
+      - 12.0  # 12 inches
+
+  width:
+    type: number
+    required: false
+    description: "Product width"
+    validation:
+      min: 0
+      max: 10000
+
+  height:
+    type: number
+    required: false
+    description: "Product height"
+    validation:
+      min: 0
+      max: 10000
+
+  dimension_unit:
+    type: string
+    required: false
+    description: "Dimension unit"
+    validation:
+      enum: ["mm", "cm", "m", "in", "ft"]
+    default: "cm"
+    examples:
+      - "cm"
+      - "in"
+      - "mm"
+
+  # Normalized dimensions (in cm)
+  length_cm:
+    type: number
+    required: false
+    description: "Length in centimeters (normalized)"
+    computed: "convert_to_cm(length, dimension_unit)"
+
+  width_cm:
+    type: number
+    required: false
+    description: "Width in centimeters (normalized)"
+    computed: "convert_to_cm(width, dimension_unit)"
+
+  height_cm:
+    type: number
+    required: false
+    description: "Height in centimeters (normalized)"
+    computed: "convert_to_cm(height, dimension_unit)"
+
+  # Volume
+  volume:
+    type: number
+    required: false
+    description: "Product volume"
+    validation:
+      min: 0
+    examples:
+      - 1.5  # 1.5L
+      - 500  # 500ml
+
+  volume_unit:
+    type: string
+    required: false
+    description: "Volume unit"
+    validation:
+      enum: ["ml", "L", "gal", "fl_oz", "m3", "cm3"]
+    default: "L"
+
+  volume_liters:
+    type: number
+    required: false
+    description: "Volume in liters (normalized)"
+    computed: "convert_to_liters(volume, volume_unit)"
+
+  # Calculated volume (from dimensions)
+  calculated_volume_cm3:
+    type: number
+    required: false
+    description: "Volume calculated from dimensions (cm³)"
+    computed: "length_cm * width_cm * height_cm"
+
+  # Packaging
+  package_type:
+    type: string
+    required: false
+    description: "Type of packaging"
+    validation:
+      enum: ["box", "envelope", "tube", "pallet", "crate", "bag", "custom"]
+    examples:
+      - "box"
+      - "envelope"
+
+  package_weight:
+    type: number
+    required: false
+    description: "Weight of packaging (in weight_unit)"
+    validation:
+      min: 0
+
+  total_weight:
+    type: number
+    required: false
+    description: "Total weight including packaging"
+    computed: "weight + package_weight"
+
+  # Shipping
+  requires_special_handling:
+    type: boolean
+    required: false
+    description: "Whether product requires special handling"
+    default: false
+
+  fragile:
+    type: boolean
+    required: false
+    description: "Whether product is fragile"
+    default: false
+
+  stackable:
+    type: boolean
+    required: false
+    description: "Whether product can be stacked"
+    default: true
+
+  max_stack_height:
+    type: integer
+    required: false
+    description: "Maximum number of units that can be stacked"
+    validation:
+      min: 1
+      max: 100
+
+  # Shipping restrictions
+  ships_separately:
+    type: boolean
+    required: false
+    description: "Whether product must ship separately"
+    default: false
+
+  oversized:
+    type: boolean
+    required: false
+    description: "Whether product is oversized"
+    computed: "length_cm > 200 OR width_cm > 200 OR height_cm > 200 OR weight_kg > 30"
+
+  # Shipping methods
+  allowed_shipping_methods:
+    type: array
+    items: string
+    required: false
+    description: "Allowed shipping methods"
+    validation:
+      enum: ["standard", "express", "overnight", "freight", "pickup"]
+    examples:
+      - ["standard", "express"]
+      - ["freight"]
+
+  # Shipping zones
+  ships_to_countries:
+    type: array
+    items: string
+    required: false
+    description: "Countries product can ship to (ISO 3166-1 alpha-2)"
+    validation:
+      pattern: "^[A-Z]{2}$"
+    examples:
+      - ["US", "CA", "MX"]
+      - ["FR", "DE", "IT", "ES", "GB"]
+
+  # Customs
+  hs_code:
+    type: string
+    required: false
+    description: "Harmonized System (HS) tariff code"
+    validation:
+      pattern: "^[0-9]{6,10}$"
+    examples:
+      - "8517120000"  # Telephones
+      - "6203420000"  # Men's trousers
+
+  customs_description:
+    type: string
+    required: false
+    description: "Description for customs declaration"
+    validation:
+      max_length: 200
+
+  # Timestamps
+  logistics_updated_at:
+    type: datetime
+    required: false
+    description: "When logistics info was last updated"
+
+# Platform-specific mappings
+platform_hints:
+  shopify:
+    weight: "product.variants[0].weight"
+    weight_unit: "product.variants[0].weight_unit"
+    requires_shipping: "product.requires_shipping"
+
+  ebay:
+    weight: "product.shippingDetails.packageWeightAndSize.weight.value"
+    weight_unit: "product.shippingDetails.packageWeightAndSize.weight.unit"
+    length: "product.shippingDetails.packageWeightAndSize.dimensions.length"
+    width: "product.shippingDetails.packageWeightAndSize.dimensions.width"
+    height: "product.shippingDetails.packageWeightAndSize.dimensions.height"
+    dimension_unit: "product.shippingDetails.packageWeightAndSize.dimensions.unit"
+
+  amazon:
+    weight: "ItemInfo.ProductInfo.ItemDimensions.Weight.DisplayValue"
+    length: "ItemInfo.ProductInfo.ItemDimensions.Length.DisplayValue"
+    width: "ItemInfo.ProductInfo.ItemDimensions.Width.DisplayValue"
+    height: "ItemInfo.ProductInfo.ItemDimensions.Height.DisplayValue"
+
+# Validators
+validators:
+  - name: "weight_positive"
+    rule: "weight >= 0"
+    severity: "error"
+    message: "Weight must be positive"
+
+  - name: "dimensions_positive"
+    rule: "length >= 0 AND width >= 0 AND height >= 0"
+    severity: "error"
+    message: "Dimensions must be positive"
+
+  - name: "weight_unit_valid"
+    rule: "weight_unit IN ['g', 'kg', 'oz', 'lb', 'ton']"
+    severity: "error"
+    message: "Invalid weight unit"
+
+  - name: "dimension_unit_valid"
+    rule: "dimension_unit IN ['mm', 'cm', 'm', 'in', 'ft']"
+    severity: "error"
+    message: "Invalid dimension unit"
+
+  - name: "volume_positive"
+    rule: "volume >= 0"
+    severity: "error"
+    message: "Volume must be positive"
+
+  - name: "hs_code_format"
+    rule: "hs_code matches ^[0-9]{6,10}$"
+    severity: "warning"
+    message: "HS code should be 6-10 digits"
+
+# Business rules
+business_rules:
+  - name: "weight_required_for_shipping"
+    platforms: ["shopify", "ebay", "amazon"]
+    rule: "weight is not empty"
+    severity: "warning"
+    message: "Weight is required for accurate shipping calculations"
+
+  - name: "dimensions_required_for_freight"
+    platforms: ["ebay", "amazon"]
+    rule: "IF oversized THEN (length AND width AND height)"
+    severity: "error"
+    message: "Dimensions required for oversized items"
+
+  - name: "hs_code_required_for_international"
+    platforms: ["shopify", "ebay"]
+    rule: "IF ships_internationally THEN hs_code"
+    severity: "warning"
+    message: "HS code recommended for international shipping"
+
+# Transforms
+transforms:
+  - name: "convert_to_kg"
+    description: "Convert weight to kilograms"
+    function: "weight_to_kg"
+    mappings:
+      g: "value / 1000"
+      kg: "value"
+      oz: "value * 0.0283495"
+      lb: "value * 0.453592"
+      ton: "value * 1000"
+
+  - name: "convert_to_cm"
+    description: "Convert dimensions to centimeters"
+    function: "dimension_to_cm"
+    mappings:
+      mm: "value / 10"
+      cm: "value"
+      m: "value * 100"
+      in: "value * 2.54"
+      ft: "value * 30.48"
+
+  - name: "convert_to_liters"
+    description: "Convert volume to liters"
+    function: "volume_to_liters"
+    mappings:
+      ml: "value / 1000"
+      L: "value"
+      gal: "value * 3.78541"
+      fl_oz: "value * 0.0295735"
+      m3: "value * 1000"
+      cm3: "value / 1000"
+
+# Examples
+examples:
+  - description: "Small electronics product"
+    data:
+      product_id: "prod_12345"
+      weight: 0.5
+      weight_unit: "kg"
+      length: 20
+      width: 15
+      height: 5
+      dimension_unit: "cm"
+      package_type: "box"
+      fragile: true
+      ships_to_countries: ["US", "CA", "MX"]
+      allowed_shipping_methods: ["standard", "express"]
+
+  - description: "Large furniture item"
+    data:
+      product_id: "prod_67890"
+      weight: 45
+      weight_unit: "kg"
+      length: 180
+      width: 90
+      height: 80
+      dimension_unit: "cm"
+      package_type: "crate"
+      oversized: true
+      requires_special_handling: true
+      ships_separately: true
+      allowed_shipping_methods: ["freight"]
+      hs_code: "9403600000"
+

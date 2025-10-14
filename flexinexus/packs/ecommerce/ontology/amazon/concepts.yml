@@ -1,0 +1,55 @@
+version: 0.1
+concepts:
+  peche:
+    synonyms: ["peche", "pecheur", "fishing"]
+    categories_ref: ["SportsAndOutdoors>Fishing"]
+    include_keywords: ["canne", "leurre", "accessoire peche", "kit peche"]
+    exclude_keywords: ["jouet", "deguisement"]
+  gastronomie_de_luxe:
+    synonyms: ["gastronomie", "gourmet", "caviar", "truffe"]
+    categories_ref: ["Grocery>GourmetFood"]
+    include_keywords: ["coffret degustation", "truffe", "caviar", "epicerie fine"]
+    exclude_keywords: ["imitation", "substitut"]
+  cuisine_premium:
+    synonyms: ["cuisine premium", "chef", "cuisine haut de gamme"]
+    categories_ref: ["Kitchen>PremiumCookware"]
+    include_keywords: ["acier inox", "cuivre", "robot cuisine"]
+    exclude_keywords: []
+  high_tech_simple:
+    synonyms: ["tech simple", "technologie facile", "gadgets simples"]
+    categories_ref: ["Electronics>SimpleTech"]
+    include_keywords: ["facile", "pratique", "connecte simple"]
+    exclude_keywords: ["complexe"]
+  bien_etre:
+    synonyms: ["bien etre", "wellness", "spa", "detente"]
+    categories_ref: ["Beauty>Wellness"]
+    include_keywords: ["coffret", "relaxant", "spa", "huile"]
+    exclude_keywords: ["jetable"]
+relations:
+  pere:
+    synonyms: ["pere", "papa", "father", "dad"]
+  mere:
+    synonyms: ["mere", "maman", "mother", "mom"]
+  ami:
+    synonyms: ["ami", "amie", "friend"]
+  soi:
+    synonyms: ["moi", "pour moi", "myself"]
+occasions:
+  noel:
+    synonyms: ["noel", "christmas"]
+    prefer: ["cadeau", "coffret", "emballage"]
+    categories: ["Beauty>Wellness", "Grocery>GourmetFood"]
+  anniversaire:
+    synonyms: ["anniversaire", "birthday"]
+    prefer: ["fete", "surprise"]
+    categories: []
+  fetes:
+    synonyms: ["fete", "celebration"]
+    prefer: []
+    categories: []
+personas:
+  senior:
+    rules:
+      max_weight_kg: 2.0
+      prefer: ["ergonomique", "leger", "simple", "confortable"]
+      avoid: ["fragile", "complexe"]

@@ -1,0 +1,209 @@
+# FlexiNexus Helm Chart Values
+# Production-ready configuration with sensible defaults
+
+global:
+  imageRegistry: ""
+  imagePullSecrets: []
+  storageClass: ""
+
+image:
+  registry: docker.io
+  repository: flexinexus/backend
+  tag: "0.2.0"
+  pullPolicy: IfNotPresent
+
+nameOverride: ""
+fullnameOverride: ""
+
+# Application configuration
+app:
+  environment: production
+  debug: false
+  enableAdmin: true
+  enableStructuredLogs: true
+
+# Backend service configuration
+backend:
+  replicaCount: 3
+
+  image:
+    repository: flexinexus/backend
+    pullPolicy: IfNotPresent
+    tag: ""
+
+  serviceAccount:
+    create: true
+    annotations: {}
+    name: ""
+
+  podAnnotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "8000"
+    prometheus.io/path: "/metrics"
+
+  podSecurityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+
+  securityContext:
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+      - ALL
+    readOnlyRootFilesystem: false
+
+  service:
+    type: ClusterIP
+    port: 80
+    targetPort: 8000
+
+  ingress:
+    enabled: true
+    className: "nginx"
+    annotations:
+      nginx.ingress.kubernetes.io/rewrite-target: /
+      nginx.ingress.kubernetes.io/ssl-redirect: "true"
+      nginx.ingress.kubernetes.io/rate-limit: "100"
+      nginx.ingress.kubernetes.io/rate-limit-window: "1m"
+      cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    hosts:
+      - host: api.flexinexus.app
+        paths:
+          - path: /
+            pathType: Prefix
+    tls:
+      - secretName: flexinexus-tls
+        hosts:
+          - api.flexinexus.app
+
+  resources:
+    limits:
+      cpu: 1000m
+      memory: 2Gi
+    requests:
+      cpu: 500m
+      memory: 1Gi
+
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 20
+    targetCPUUtilizationPercentage: 70
+    targetMemoryUtilizationPercentage: 80
+
+  nodeSelector: {}
+
+  tolerations: []
+
+  affinity:
+    podAntiAffinity:
+      preferredDuringSchedulingIgnoredDuringExecution:
+        - weight: 100
+          podAffinityTerm:
+            labelSelector:
+              matchExpressions:
+                - key: app.kubernetes.io/name
+                  operator: In
+                  values:
+                    - flexinexus-backend
+            topologyKey: kubernetes.io/hostname
+
+# Redis configuration
+redis:
+  enabled: true
+  auth:
+    enabled: true
+    password: ""
+  master:
+    persistence:
+      enabled: true
+      size: 5Gi
+    resources:
+      limits:
+        cpu: 200m
+        memory: 512Mi
+      requests:
+        cpu: 100m
+        memory: 256Mi
+
+# Monitoring configuration
+monitoring:
+  enabled: true
+  serviceMonitor:
+    enabled: true
+    interval: 30s
+    scrapeTimeout: 10s
+
+# Network policy
+networkPolicy:
+  enabled: true
+  policyTypes:
+    - Ingress
+    - Egress
+
+# Pod disruption budget
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 2
+
+# Persistence for application data
+persistence:
+  enabled: true
+  accessMode: ReadWriteOnce
+  size: 20Gi
+  storageClass: ""
+  annotations: {}
+
+# Configuration
+config:
+  cors:
+    origins: "https://flexinexus.app,https://app.flexinexus.com"
+    credentials: false
+    methods: "GET,POST,PUT,DELETE,OPTIONS"
+
+  platforms:
+    default: "ebay"
+    catalog: "ebay"
+
+  cache:
+    suggestionsTTL: 1800
+    productTTL: 86400
+    categoryTTL: 86400
+
+  quality:
+    minRating: 4.2
+    minReviews: 50
+    minScore: 2.5
+
+  rateLimiting:
+    ontologyGenerate: 10
+    universalSearch: 100
+    adminOperations: 50
+
+# Secrets (should be provided via external secret management)
+secrets:
+  # Platform credentials
+  ebayClientId: ""
+  ebayClientSecret: ""
+  shopifyShopDomain: ""
+  shopifyAccessToken: ""
+  paapiAccessKey: ""
+  paapiSecret: ""
+  associateTag: ""
+
+  # LLM credentials
+  llmProvider: "openai"
+  llmApiKey: ""
+  llmModel: "gpt-4"
+
+  # Admin
+  adminToken: ""
+
+# External dependencies
+externalSecrets:
+  enabled: false
+  secretStore:
+    provider: aws
+    region: us-west-2

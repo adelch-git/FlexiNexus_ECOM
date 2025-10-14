@@ -1,0 +1,35 @@
+{
+  "id": "7a9d23d1-e8bd-4bb5-b76f-0aec2a5b5c36",
+  "pattern": {
+    "id": "0c88aaf5-8eb3-4d43-8862-2fc3526a8680",
+    "type": "field_mapping",
+    "domain": "ecommerce",
+    "source_pattern": "price",
+    "target_pattern": "amount",
+    "context": {},
+    "examples": [],
+    "description": "Empirical mapping from robust_field_matcher",
+    "tags": [
+      "ecommerce",
+      "field_mapping",
+      "empirical"
+    ],
+    "validation_rules": []
+  },
+  "confidence": {
+    "confidence": 0.99,
+    "source_weight": 0.9,
+    "success_rate": 1.0,
+    "sample_size": 529,
+    "last_validated": "2025-10-05T22:09:26.790937",
+    "weighted_confidence": 0.891
+  },
+  "source": "empirical",
+  "created_at": "2025-10-05T19:45:07.290328",
+  "updated_at": "2025-10-05T22:09:26.790937",
+  "success_count": 529,
+  "failure_count": 0,
+  "total_uses": 529,
+  "origin": "robust_field_matcher",
+  "version": "1.0.0"
+}

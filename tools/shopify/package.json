@@ -1,0 +1,26 @@
+{
+  "name": "gift-genie-shopify-tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p .",
+    "seed:basic": "ts-node src/seed-basic.ts",
+    "seed:basic:rest": "ts-node src/seed-basic-rest.ts",
+    "seed:variants": "ts-node src/seed-variants.ts",
+    "seed:metafields": "ts-node src/seed-metafields.ts",
+    "seed:i18n": "ts-node src/seed-i18n.ts",
+    "seed:bundles": "ts-node src/seed-bundles.ts",
+    "purge:shopify": "ts-node src/purge.ts",
+    "webhooks:register": "ts-node src/webhooks-register.ts",
+    "run:e2e": "ts-node src/run-e2e.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "graphql-request": "^7.1.0"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}

@@ -1,0 +1,87 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: flexinexus-dev
+
+namePrefix: dev-
+
+resources:
+- ../../base
+
+patches:
+# Development-specific patches
+- target:
+    kind: Deployment
+    name: flexinexus-backend
+  patch: |-
+    - op: replace
+      path: /spec/replicas
+      value: 1
+    - op: replace
+      path: /spec/template/spec/containers/0/image
+      value: flexinexus:dev
+    - op: add
+      path: /spec/template/spec/containers/0/env/-
+      value:
+        name: DEBUG
+        value: "true"
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/requests/memory
+      value: "256Mi"
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/limits/memory
+      value: "512Mi"
+
+- target:
+    kind: ConfigMap
+    name: flexinexus-config
+  patch: |-
+    - op: replace
+      path: /data/ENVIRONMENT
+      value: "dev"
+    - op: add
+      path: /data/DEBUG
+      value: "true"
+    - op: replace
+      path: /data/CORS_ORIGINS
+      value: "http://localhost:3000,http://localhost:3001,https://dev.flexinexus.app"
+
+- target:
+    kind: Ingress
+    name: flexinexus-ingress
+  patch: |-
+    - op: replace
+      path: /spec/rules/0/host
+      value: dev-api.flexinexus.app
+    - op: replace
+      path: /spec/tls/0/hosts/0
+      value: dev-api.flexinexus.app
+
+# Disable HPA in development
+- target:
+    kind: HorizontalPodAutoscaler
+    name: flexinexus-backend-hpa
+  patch: |-
+    - op: replace
+      path: /spec/minReplicas
+      value: 1
+    - op: replace
+      path: /spec/maxReplicas
+      value: 2
+
+# Smaller PVC for dev
+- target:
+    kind: PersistentVolumeClaim
+    name: flexinexus-data-pvc
+  patch: |-
+    - op: replace
+      path: /spec/resources/requests/storage
+      value: "1Gi"
+
+- target:
+    kind: PersistentVolumeClaim
+    name: redis-pvc
+  patch: |-
+    - op: replace
+      path: /spec/resources/requests/storage
+      value: "500Mi"

@@ -1,0 +1,13 @@
+# Ads/Marketing Prune Rules
+
+version: "1.0"
+
+exclusions:
+  - "test_campaign"
+  - "deleted"
+  - "archived"
+  - "suspended"
+  - "draft"
+  - "internal_test"
+  - "dummy_ad"
+  - "sample_creative"

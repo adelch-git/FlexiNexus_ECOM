@@ -1,0 +1,124 @@
+version: "1.0"
+pack: ecommerce
+concept: Variant
+description: "Product variant (size, color, style options)"
+extends: "Product"
+
+properties:
+  # Variant identifiers
+  variant_id:
+    type: string
+    required: true
+    description: "Unique variant identifier"
+
+  product_id:
+    type: string
+    required: true
+    description: "Parent product ID"
+    relation: "Product"
+
+  # Variant attributes
+  title:
+    type: string
+    required: false
+    description: "Variant title (e.g., 'Large / Red')"
+
+  option1:
+    type: string
+    required: false
+    description: "First option value (e.g., 'Large')"
+
+  option2:
+    type: string
+    required: false
+    description: "Second option value (e.g., 'Red')"
+
+  option3:
+    type: string
+    required: false
+    description: "Third option value"
+
+  # Variant-specific pricing
+  price:
+    type: "MonetaryAmount"
+    required: true
+    description: "Variant price"
+    validation:
+      min: 0
+
+  compare_at_price:
+    type: "MonetaryAmount"
+    required: false
+    description: "Original price for this variant"
+
+  # Inventory
+  sku:
+    type: string
+    required: true
+    description: "Variant SKU"
+
+  barcode:
+    type: string
+    required: false
+    description: "Variant barcode"
+
+  inventory_quantity:
+    type: integer
+    required: false
+    description: "Available quantity"
+    validation:
+      min: 0
+
+  # Variant specifics
+  weight:
+    type: number
+    required: false
+    description: "Variant weight"
+
+  weight_unit:
+    type: string
+    required: false
+    description: "Weight unit (kg, g, lb, oz)"
+    validation:
+      enum: ["kg", "g", "lb", "oz"]
+
+  # Media
+  image:
+    type: "Asset.media"
+    required: false
+    description: "Variant-specific image"
+
+  # Position/order
+  position:
+    type: integer
+    required: false
+    description: "Display position/order"
+
+platform_hints:
+  shopify:
+    variant_id: "variant.id"
+    product_id: "variant.product_id"
+    title: "variant.title"
+    price: "variant.price"
+    sku: "variant.sku"
+    inventory_quantity: "variant.inventory_quantity"
+
+  ebay:
+    variant_id: "variationKey"
+    product_id: "itemId"
+    option1: "variationAspects[0].aspectValue"
+
+  amazon:
+    variant_id: "VariationAttribute"
+    product_id: "ParentASIN"
+
+validators:
+  - name: "sku_unique"
+    rule: "sku_is_unique()"
+    severity: "error"
+    message: "SKU must be unique across all variants"
+
+  - name: "price_positive"
+    rule: "price >= 0"
+    severity: "error"
+    message: "Variant price must be positive"

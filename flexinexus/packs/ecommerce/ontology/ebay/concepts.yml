@@ -1,0 +1,325 @@
+version: 1.0
+platform: ebay
+extracted_date: 2025-01-28
+language: en
+
+concepts:
+  fishing:
+    include_keywords:
+      - "fishing rod"
+      - "fishing reel"
+      - "tackle box"
+      - "lure"
+      - "bait"
+      - "angler"
+      - "fly fishing"
+      - "spinning reel"
+      - "fishing line"
+      - "hook"
+      - "sinker"
+      - "fishing net"
+      - "tackle"
+      - "fishing gear"
+      - "rod holder"
+      - "fishing accessories"
+    exclude_keywords:
+      - "toy"
+      - "kids"
+      - "child"
+      - "costume"
+      - "poster"
+      - "game"
+      - "plush"
+      - "decoration"
+      - "manual"
+      - "book"
+      - "guide"
+    synonyms:
+      - "fishing"
+      - "angling"
+      - "pêche"
+      - "fisherman"
+      - "angler"
+    ebay_categories:
+      - "1159"  # Fishing
+      - "36246" # Fishing Rods
+      - "36247" # Fishing Reels
+
+  luxury_gastronomy:
+    include_keywords:
+      - "caviar"
+      - "truffle"
+      - "foie gras"
+      - "gourmet food"
+      - "delicacy"
+      - "fine food"
+      - "luxury food"
+      - "premium food"
+      - "artisan"
+      - "epicurean"
+      - "gourmand"
+      - "high-end food"
+      - "specialty food"
+      - "rare food"
+      - "exclusive food"
+    exclude_keywords:
+      - "imitation"
+      - "fake"
+      - "substitute"
+      - "toy"
+      - "replica"
+      - "artificial"
+      - "book"
+      - "manual"
+      - "guide"
+    synonyms:
+      - "gourmet"
+      - "luxury food"
+      - "fine dining"
+      - "gastronomie"
+      - "haute cuisine"
+    ebay_categories:
+      - "14308" # Gourmet Food
+      - "179835" # Fine Food
+
+  luxury_watches:
+    include_keywords:
+      - "automatic watch"
+      - "mechanical watch"
+      - "chronograph"
+      - "swiss watch"
+      - "luxury timepiece"
+      - "horology"
+      - "watch collection"
+      - "premium watch"
+      - "designer watch"
+      - "high-end watch"
+      - "expensive watch"
+      - "collectible watch"
+      - "vintage watch"
+      - "limited edition"
+      - "certified watch"
+    exclude_keywords:
+      - "replica"
+      - "fake"
+      - "toy"
+      - "kids"
+      - "costume"
+      - "plastic"
+      - "digital cheap"
+      - "manual"
+      - "book"
+      - "guide"
+    synonyms:
+      - "luxury watch"
+      - "premium timepiece"
+      - "expensive watch"
+      - "designer watch"
+      - "horology"
+      - "chronometer"
+    ebay_categories:
+      - "31387" # Luxury Watches
+      - "14324" # Watches
+
+  photography_travel:
+    include_keywords:
+      - "camera"
+      - "dslr"
+      - "mirrorless"
+      - "photography"
+      - "lens"
+      - "tripod"
+      - "camera bag"
+      - "photography equipment"
+      - "travel camera"
+      - "compact camera"
+      - "professional camera"
+      - "camera accessories"
+      - "flash"
+      - "memory card"
+      - "camera strap"
+      - "filter"
+    exclude_keywords:
+      - "toy"
+      - "instant film"
+      - "poster"
+      - "decoration"
+      - "phone camera"
+      - "webcam"
+      - "manual"
+      - "manuel"
+      - "book"
+      - "livre"
+      - "instruction"
+      - "guide"
+      - "documentation"
+      - "paper"
+      - "ebook"
+      - "pdf"
+      - "cd"
+      - "dvd"
+      - "software"
+      - "course"
+      - "tutorial"
+      - "dummy"
+      - "dummies"
+      - "learning"
+      - "textbook"
+      - "handbook"
+    synonyms:
+      - "photography"
+      - "camera equipment"
+      - "photo gear"
+      - "imaging"
+      - "photographie"
+    ebay_categories:
+      - "625" # Cameras & Photo
+      - "15230" # Digital Cameras
+
+  diy_tools:
+    include_keywords:
+      - "drill"
+      - "screwdriver"
+      - "hammer"
+      - "saw"
+      - "toolkit"
+      - "workshop"
+      - "power tools"
+      - "hand tools"
+      - "woodworking"
+      - "construction"
+      - "repair tools"
+      - "measuring tools"
+      - "safety equipment"
+      - "workbench"
+      - "tool storage"
+      - "professional tools"
+    exclude_keywords:
+      - "toy"
+      - "kids"
+      - "plastic"
+      - "fake"
+      - "costume"
+      - "decoration"
+      - "manual"
+      - "book"
+      - "guide"
+    synonyms:
+      - "tools"
+      - "diy"
+      - "workshop tools"
+      - "construction tools"
+      - "bricolage"
+      - "equipment"
+    ebay_categories:
+      - "631" # Hand Tools
+      - "42363" # Power Tools
+
+personas:
+  senior:
+    age_range: [55, 80]
+    preferences:
+      - "lightweight"
+      - "ergonomic"
+      - "simple operation"
+      - "comfortable grip"
+      - "large buttons"
+      - "easy to use"
+      - "reliable"
+      - "durable"
+      - "traditional"
+    constraints:
+      max_weight_kg: 2.0
+      avoid_complex: true
+
+  young_adult:
+    age_range: [20, 35]
+    preferences:
+      - "trendy"
+      - "tech-savvy"
+      - "modern"
+      - "connected"
+      - "innovative"
+      - "portable"
+      - "social media ready"
+    constraints:
+      max_weight_kg: 5.0
+
+occasions:
+  christmas:
+    keywords:
+      - "gift"
+      - "present"
+      - "festive"
+      - "holiday"
+      - "christmas"
+      - "xmas"
+      - "gift set"
+      - "gift box"
+    preferred_categories:
+      - "luxury_watches"
+      - "luxury_gastronomy"
+      - "photography_travel"
+    boost_score: 1.2
+
+  birthday:
+    keywords:
+      - "birthday"
+      - "celebration"
+      - "special"
+      - "personal"
+      - "unique"
+      - "memorable"
+    preferred_categories:
+      - "photography_travel"
+      - "diy_tools"
+    boost_score: 1.1
+
+  fathers_day:
+    keywords:
+      - "dad"
+      - "father"
+      - "papa"
+      - "masculine"
+      - "practical"
+      - "professional"
+    preferred_categories:
+      - "diy_tools"
+      - "luxury_watches"
+      - "fishing"
+    boost_score: 1.3
+
+relations:
+  father:
+    synonyms: ["pere", "papa", "dad", "father", "old man"]
+    age_assumptions: [45, 70]
+    preferred_concepts: ["diy_tools", "fishing", "luxury_watches"]
+
+  mother:
+    synonyms: ["mere", "maman", "mom", "mother", "mum"]
+    age_assumptions: [40, 65]
+    preferred_concepts: ["luxury_gastronomy", "photography_travel"]
+
+  friend:
+    synonyms: ["ami", "amie", "friend", "buddy", "mate"]
+    age_assumptions: [20, 50]
+    preferred_concepts: ["photography_travel", "luxury_gastronomy"]
+
+  self:
+    synonyms: ["moi", "myself", "pour moi", "self"]
+    age_assumptions: [18, 80]
+    preferred_concepts: ["fishing", "photography_travel", "diy_tools"]
+
+quality_filters:
+  min_rating: 4.0
+  min_reviews: 10
+  exclude_brands: ["unbranded", "generic"]
+  require_images: true
+  exclude_conditions: ["for parts", "damaged"]
+
+search_enhancement:
+  semantic_expansion: true
+  brand_recognition: true
+  price_normalization: true
+  aspect_extraction: true
+  quality_scoring: true

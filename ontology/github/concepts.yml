@@ -1,0 +1,37 @@
+version: "1.0"
+platform: github
+extracted_date: 2025-10-07
+language: en
+
+concepts:
+  repository:
+    include_keywords:
+      - repository
+      - repo
+      - git repository
+    exclude_keywords:
+      - archived
+      - deleted
+    synonyms:
+      - repository
+      - repo
+      - git repo
+    categories_ref:
+      - resource_repository
+    quality_score: 0.95
+
+  user:
+    include_keywords:
+      - user
+      - account
+      - developer
+    exclude_keywords:
+      - bot
+      - system
+    synonyms:
+      - user
+      - account
+      - developer
+    categories_ref:
+      - resource_user
+    quality_score: 0.92
